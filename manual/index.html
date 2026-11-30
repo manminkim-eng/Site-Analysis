@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대지분석 사용자 매뉴얼 Ver-6.1 · MANMIN</title>
+<meta name="description" content="대지분석 MANMIN Ver-6.1 사용자 매뉴얼 — 브이월드 · 공공데이터포털 인증키 받기, 지번 조회 · 용도지역 겹침 · 조례 51곳 · 제84조 판정, A4 대지분석서 · DXF">
+<meta name="author" content="김만민 건축사 · ㈜대성건축사사무소">
+<meta name="theme-color" content="#785a28"><meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="./assets/fonts/manmin-fonts.css">
+<style>:root{--mh-a:#14110b;--mh-b:#785a28;--mh-c:#8f6b2e;--mh-accent:#f1cd7c;--mh-shadow:rgba(120,90,40,.35);--mh-btn-ink:#785a28;--mh-veil:0.25;--mh-bp:50%}
+
+:root{
+  --navy:#2D3A8C;--navy-d:#1F2A6B;--navy-l:#E9ECF8;--accent:#F4A261;--accent-d:#C97A3A;--accent-l:#FDF1E7;
+  --bg:#F8F9FA;--card:#FFFFFF;--text:#1A1A2E;--text2:#4A4F66;--line:#DDE1EA;--ok:#0F766E;--ng:#B42318;
+  --r:12px;--pad:24px;--shadow:0 4px 20px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--navy)}a:hover{color:var(--accent-d)}
+code,kbd,.mono{font-family:var(--font-mono);font-size:.9em}
+code{background:var(--navy-l);color:var(--navy-d);padding:1px 6px;border-radius:5px}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:#fff}
+/* 상단 */
+.top{position:relative;background:linear-gradient(135deg,var(--mh-a),var(--mh-b) var(--mh-bp),var(--mh-c));color:#fff;box-shadow:0 2px 20px var(--mh-shadow)}
+.top::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,var(--mh-veil));pointer-events:none}
+.top-in{position:relative;max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding:40px 24px 32px}
+.eyebrow{font-family:var(--font-brand);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--mh-accent)}
+.top h1{font-size:28px;font-weight:900;margin:8px 0 6px;line-height:1.35}
+.top .sub{opacity:.9;margin:0}
+.mh-main{flex:1 1 640px;min-width:0}
+.mh-eb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mh-ver{font:700 11px var(--font-brand);background:var(--mh-accent);color:#1A1A2E;border-radius:999px;padding:1px 10px}
+.mh-meta{margin:12px 0 0;font-size:13px;color:rgba(255,255,255,.9)}
+.mh-act{display:flex;gap:10px;flex-wrap:wrap}
+.mh-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;font-size:15px;text-decoration:none}
+.mh-btn.pri{background:#fff;color:var(--mh-btn-ink);font-weight:700}
+.mh-btn.sec{border:1px solid rgba(255,255,255,.45);color:#fff}
+.mh-btn.pri:hover{background:var(--mh-accent);color:#1A1A2E}.mh-btn.sec:hover{background:rgba(255,255,255,.12);color:#fff}
+.mh-btn:focus-visible{outline:3px solid var(--mh-accent);outline-offset:2px}
+.mh-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:50;pointer-events:none}
+.mh-prog i{display:block;height:100%;width:0;background:var(--mh-accent)}
+.toc-sum{display:none}
+/* 레이아웃 */
+.wrap{max-width:1240px;margin:0 auto;padding:28px 24px 80px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px}
+nav.toc{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 16px;font-size:14px}
+nav.toc h2{font-size:13px;letter-spacing:.12em;color:var(--text2);margin:0 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li a{display:block;padding:5px 8px;border-radius:8px;text-decoration:none;color:var(--text)}
+nav.toc li a:hover,nav.toc li a.on{background:var(--navy-l);color:var(--navy)}
+nav.toc li.sub a{padding-left:20px;font-size:13px;color:var(--text2)}
+main{min-width:0}
+section.ch{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:var(--pad) calc(var(--pad) + 8px);margin-bottom:28px}
+section.ch>h2{font-size:24px;font-weight:700;color:var(--navy);margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+section.ch>h2 .n{font-family:var(--font-brand);font-weight:700;font-size:14px;color:#fff;background:var(--navy);border-radius:8px;padding:2px 9px}
+section.ch>.lead{color:var(--text2);margin:0 0 18px}
+h3{font-size:19px;color:var(--navy-d);margin:34px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
+h3:first-of-type{border-top:0}
+h4{font-size:16px;margin:22px 0 8px}
+p{margin:8px 0}
+ul,ol{padding-left:22px}
+.note,.tip,.warn{border-radius:10px;padding:12px 16px;margin:14px 0;font-size:15px}
+.note{background:var(--navy-l);border-left:4px solid var(--navy)}
+.tip{background:var(--accent-l);border-left:4px solid var(--accent)}
+.warn{background:#FEF3F2;border-left:4px solid var(--ng)}
+.note b:first-child,.tip b:first-child,.warn b:first-child{margin-right:6px}
+/* 표 */
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--navy-l);color:var(--navy-d);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--font-mono);white-space:nowrap}
+.ok{color:var(--ok);font-weight:700}.ng{color:var(--ng);font-weight:700}
+/* 그림 */
+figure.shot{margin:18px 0 26px}
+figure.shot .frame{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}
+figure.shot img{display:block;width:100%;height:auto}
+figure.narrow{max-width:420px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--accent);color:#1A1A2E;font:700 13px/26px var(--font-mono);text-align:center;box-shadow:0 0 0 3px #fff,0 2px 8px rgba(0,0,0,.35);pointer-events:none}
+figcaption{font-size:14px;color:var(--text2);margin-top:8px}
+.fno{font-family:var(--font-mono);font-size:11px;background:var(--navy);color:#fff;border-radius:6px;padding:1px 7px;margin-right:8px}
+ol.legend{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 16px;font-size:14px}
+ol.legend li{display:flex;gap:8px;align-items:flex-start}
+ol.legend b{flex:0 0 22px;height:22px;border-radius:50%;background:var(--accent);font:700 12px/22px var(--font-mono);text-align:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+/* 단계 */
+.steps{counter-reset:st;list-style:none;padding:0;margin:16px 0}
+.steps>li{counter-increment:st;position:relative;padding:4px 0 18px 54px;border-left:2px solid var(--line);margin-left:18px}
+.steps>li:last-child{border-left-color:transparent}
+.steps>li::before{content:counter(st);position:absolute;left:-19px;top:0;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font:700 15px/36px var(--font-mono);text-align:center;box-shadow:0 0 0 4px var(--bg)}
+.steps>li>b.t{display:block;font-size:17px;color:var(--navy-d);margin-bottom:2px}
+/* 수식 */
+.eq{font-family:var(--font-mono);background:#0F1630;color:#E8ECFF;border-radius:10px;padding:14px 18px;margin:12px 0;overflow-x:auto;font-size:14px;line-height:1.9;white-space:pre}
+.eq .c{color:#9AA6D6}
+.svgbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;overflow-x:auto}
+.svgbox svg{display:block;width:100%;min-width:640px;height:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:#fff}
+.card h5{margin:0 0 4px;font-size:15px;color:var(--navy)}
+.card p{margin:0;font-size:14px;color:var(--text2)}
+footer.foot{max-width:1240px;margin:0 auto;padding:0 24px 40px;color:var(--text2);font-size:13px}
+/* 라이트박스 */
+#lb{position:fixed;inset:0;background:rgba(10,14,30,.88);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out;padding:16px}
+#lb.open{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
+.totop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;border:0;font-size:18px;box-shadow:var(--shadow);cursor:pointer}
+/* 반응형 5단계 */
+@media (max-width:1240px){.wrap{grid-template-columns:230px minmax(0,1fr);gap:24px}}
+@media (max-width:1024px){.wrap{grid-template-columns:1fr}nav.toc{position:static;max-height:none}nav.toc ol{columns:2}}
+@media (max-width:760px){.pair{grid-template-columns:1fr}section.ch{padding:20px 18px}.top h1{font-size:24px}}
+@media (max-width:640px){nav.toc ol{columns:1}body{font-size:15px}}
+@media (max-width:480px){.wrap,.top-in{padding-left:16px;padding-right:16px}.pin{width:22px;height:22px;font-size:11px;line-height:22px}}
+@media (max-width:400px){section.ch>h2{font-size:20px}}
+/* v-mh1 D4 접이식 목차 · D9 터치 44px (≤1024px) */
+@media (max-width:1024px){
+  nav.toc{padding:0 16px}
+  nav.toc .toc-sum{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:700;font-size:14px;color:var(--navy);cursor:pointer;list-style:none}
+  nav.toc .toc-sum::-webkit-details-marker{display:none}
+  nav.toc details:not([open]) ol,nav.toc details:not([open]) h2{display:none}
+  nav.toc details[open]{padding-bottom:12px}
+  nav.toc li a{display:flex;align-items:center;min-height:44px;padding:0 8px}
+}
+/* v-mh1 D5 좁은 화면 헤드 */
+@media (max-width:640px){
+  .top-in{padding:28px 16px 24px;gap:16px}.top h1{font-size:22px}.top .sub{font-size:13px}.mh-meta{font-size:12px}
+  .mh-act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.mh-btn{padding:0 8px;font-size:14px}
+}
+@media (max-width:480px){.eyebrow{letter-spacing:.04em}.mh-eb{gap:8px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* A4 인쇄 */
+@page{size:A4;margin:14mm 12mm 14mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:10.5pt}
+  nav.toc,.totop,#lb{display:none!important}
+  .wrap{display:block;padding:0}
+  section.ch{box-shadow:none;padding:0 0 8mm;margin:0;break-before:page}
+  main{padding-bottom:8mm}
+  section.ch:first-of-type{break-before:auto}
+  figure.shot,.tbl,.eq,.svgbox,.note,.tip,.warn,.steps>li{break-inside:avoid}
+  h3,h4{break-after:avoid}
+  .top{border-radius:0;box-shadow:none}
+  .mh-prog,.mh-act{display:none!important}
+  .mh-meta{color:#fff}
+  .pfoot{position:fixed;bottom:0;left:0;right:0;height:6mm;background:#fff;font-size:8pt;color:#666;border-top:1px solid #ccc;padding-top:1.5mm;display:flex;justify-content:space-between}
+}
+.pfoot{display:none}
+@media print{.pfoot{display:flex}}
+/* ── 좁은 화면 대응(r1 · 2026-10-12) : 화면 전용 — 인쇄·PDF에는 영향 없음 ── */
+@media screen and (max-width:640px){
+  .k1 td:first-child,.k1 th:first-child{white-space:normal}
+  /* 글 표(숫자 칸 없는 표) → 행마다 카드로 쌓기 */
+  .tbl.stack{border:0;border-radius:0;overflow:visible}
+  .tbl.stack table,.tbl.stack tbody,.tbl.stack tr,.tbl.stack td{display:block;width:auto}
+  .tbl.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tbl.stack table{background:transparent}
+  .tbl.stack tr{border:1px solid var(--line);border-radius:10px;background:#fff;margin:0 0 10px;overflow:hidden}
+  .tbl.stack td{border-bottom:1px solid var(--line);padding:8px 12px}
+  .tbl.stack tr td:last-child{border-bottom:0}
+  .tbl.stack td:first-child{background:var(--navy-l);color:var(--navy-d);font-weight:700}
+  .tbl.stack td[data-th]:not(:first-child)::before{content:attr(data-th);display:block;font-size:12px;font-weight:700;color:var(--text2);margin-bottom:2px}
+  .tbl.stack.c2 td[data-th]:not(:first-child)::before{display:none}
+  .tbl.stack td:empty{display:none}
+  /* 숫자 표 → 표 모양 유지, 글자·여백 축소, 넘치면 좌우로 밀기(오른쪽 그림자로 표시) */
+  .tbl:not(.stack){background:linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left/40px 100% no-repeat local,linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right/40px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(26,26,46,.22),transparent) right/12px 100% no-repeat scroll,#fff}
+  .tbl:not(.stack) table{font-size:13px;background:transparent}
+  .tbl:not(.stack) th,.tbl:not(.stack) td{padding:7px 8px}
+  /* 수식 → 줄바꿈 허용 */
+  .eq{white-space:pre-wrap;word-break:keep-all;font-size:13px;line-height:1.75;padding:12px 14px}
+  .eq .c{display:block;padding-left:1em}
+  .svgbox{position:relative}
+  .svgbox::after{content:"← 좌우로 밀어서 보기 →";display:block;text-align:center;font-size:12px;color:var(--text2);margin-top:6px;position:sticky;left:0}
+  ol.legend{grid-template-columns:1fr}
+  .steps>li{padding-left:34px;margin-left:14px}
+}
+.rev{white-space:nowrap}
+@media print{.rev{display:none}}
+/* v-mh1 D6 다크 모드(화면 전용 · 헤드 색 불변 · 그림과 흐름도는 흰 바탕 유지) */
+@media screen and (prefers-color-scheme:dark){
+  :root{--bg:#0F1420;--card:#171D2C;--text:#E6E8EF;--text2:#A9AFC3;--line:#2A3245;--navy-l:#232B45;--accent-l:#33281D;--shadow:0 4px 20px rgba(0,0,0,.35)}
+  a,section.ch>h2,h3,.steps>li>b.t,.card h5,nav.toc li a.on,nav.toc .toc-sum{color:#AEB8F5}
+  a:hover{color:#F4A261}
+  code{background:var(--navy-l);color:#C9D0FA}
+  kbd{background:var(--card);color:var(--text)}
+  table,.card,nav.toc,section.ch{background:var(--card)}
+  th{background:var(--navy-l);color:#C9D0FA}
+  .note{border-left-color:#7F8CE0}
+  .warn{background:#3A1F22}
+  .ok{color:#5EEAD4}.ng{color:#FDA29B}
+  figure.shot .frame,.svgbox{background:#fff;border-color:var(--line)}
+  .tbl.stack tr{background:var(--card)}
+  .tbl.stack td:first-child{color:#C9D0FA}
+  .tbl:not(.stack){background:var(--card)}
+}
+@media screen and (prefers-color-scheme:dark) and (max-width:640px){
+  .tbl:not(.stack){background:linear-gradient(to right,var(--card) 30%,rgba(23,29,44,0)) left/40px 100% no-repeat local,linear-gradient(to left,var(--card) 30%,rgba(23,29,44,0)) right/40px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.5),transparent) right/12px 100% no-repeat scroll,var(--card)}
+}
+</style>
+</head><body>
+<div class="mh-prog" aria-hidden="true"><i></i></div>
+<header class="top"><div class="top-in">
+<div class="mh-main">
+<div class="mh-eb"><span class="eyebrow">MANMIN ENGINEERING · USER MANUAL</span><span class="mh-ver">Ver-6.1</span></div>
+<h1>대지분석 사용자 매뉴얼</h1>
+<p class="sub">인증키 → 지번 검색 → 필지 · 용도지역 → 조례 · 제84조 규모 검토 → 건축물대장 → A4 대지분석서 · DXF</p>
+<p class="mh-meta">2026-11-30 · 김만민 건축사 · ㈜대성건축사사무소 · 국토계획법 제77조 · 제78조 · 제84조 · 시행령 제84조 · 제85조</p>
+</div>
+<div class="mh-act"><a class="mh-btn pri" href="../index.html" aria-label="대지분석 열기">▶ 도구 열기</a><a class="mh-btn sec" href="대지분석_사용자매뉴얼_Ver-6.1.pdf" download>⤓ PDF (A4)</a></div>
+</div></header>
+<div class="wrap"><nav class="toc" aria-label="목차"><details open><summary class="toc-sum">목차 <span aria-hidden="true">▾</span></summary><h2>목차</h2><ol><li><a href="#ch0">0. 이 매뉴얼에 대하여</a></li><li><a href="#ch1">1. 한눈에 보기</a></li><li class="sub"><a href="#s1-1">화면 구성</a></li><li class="sub"><a href="#s1-2">작업 탭</a></li><li class="sub"><a href="#s1-3">설치·보관·매뉴얼</a></li><li><a href="#ch2">2. 인증키 받기</a></li><li class="sub"><a href="#s2-1">키 두 가지</a></li><li class="sub"><a href="#s2-2">브이월드 가입·로그인</a></li><li class="sub"><a href="#s2-3">브이월드 인증키 발급</a></li><li class="sub"><a href="#s2-4">공공데이터포털 가입</a></li><li class="sub"><a href="#s2-5">건축물대장 활용신청</a></li><li class="sub"><a href="#s2-6">도구에 키 넣기</a></li><li class="sub"><a href="#s2-7">키 관리·주의</a></li><li><a href="#ch3">3. 따라하기</a></li><li><a href="#ch4">4. 탭별 기능 상세</a></li><li class="sub"><a href="#s4-1">지번 검색·지도</a></li><li class="sub"><a href="#s4-2">토지 개요·대장면적</a></li><li class="sub"><a href="#s4-3">용도지역·지구</a></li><li class="sub"><a href="#s4-4">규모 검토</a></li><li class="sub"><a href="#s4-5">산출 보류 두 가지</a></li><li class="sub"><a href="#s4-6">키 없이 직접 입력</a></li><li class="sub"><a href="#s4-7">건축물대장</a></li><li class="sub"><a href="#s4-8">건물개요·다른 도구</a></li><li class="sub"><a href="#s4-9">대지분석서·DXF·JSON</a></li><li class="sub"><a href="#s4-10">법적 근거 탭·이용안내</a></li><li class="sub"><a href="#s4-11">휴대전화 화면</a></li><li><a href="#ch5">5. 기술기준 해설</a></li><li class="sub"><a href="#s5-1">근거 체계</a></li><li class="sub"><a href="#s5-2">걸친 대지(제84조)</a></li><li class="sub"><a href="#s5-3">대장면적과 도형면적</a></li><li class="sub"><a href="#s5-4">미지정·미세분</a></li><li class="sub"><a href="#s5-5">산정 범위·한계</a></li><li><a href="#ch6">6. 실무 작업 방법</a></li><li class="sub"><a href="#s6-1">단계별 절차</a></li><li class="sub"><a href="#s6-2">허가 전 확인</a></li><li><a href="#ch7">7. 문제 해결·FAQ</a></li><li><a href="#ch8">부록</a></li><li class="sub"><a href="#a1">예제 입력·결과</a></li><li class="sub"><a href="#a2">버전 변경 내역</a></li><li class="sub"><a href="#a3">용어</a></li></ol></details></nav><main><style>
+#fig-s05_land,#fig-s06_zone,#fig-s07_scale,#fig-s08_bld,#fig-s09_project{max-width:560px}
+#fig-s14_a4page{max-width:560px}
+#fig-s16_modal,#fig-s17_modal_split{max-width:620px}
+#fig-k03_vw_form,#fig-k04_dg_join{max-width:760px}
+.k1 td:first-child,.k1 th:first-child{white-space:nowrap}
+@media (max-width:1240px){.eq{white-space:pre-wrap;word-break:keep-all}}
+.pair>div{min-width:0}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.tri{grid-template-columns:1fr}}
+.keybox{border:2px solid #785a28;border-radius:12px;padding:14px 18px;margin:14px 0;background:#FBF6EC}
+.keybox h5{margin:0 0 6px;color:#785a28}
+@media print{
+  figure.shot{max-width:none!important}
+  figure.shot .frame{width:fit-content;max-width:100%}
+  figure.shot img{width:auto;height:auto;max-width:100%;max-height:118mm}
+  #fig-s14_a4page img,#fig-s15_reference img{max-height:200mm}
+  figure.narrow img{max-height:105mm}
+  .pair{grid-template-columns:1fr 1fr}.tri{grid-template-columns:repeat(3,1fr)}
+  .brk .tbl{break-inside:auto}.brk tr{break-inside:avoid}.brk thead{display:table-header-group}
+}
+</style><section class="ch" id="ch0"><h2><span class="n">00</span>이 매뉴얼에 대하여</h2>
+<p class="lead">대지분석은 <b>지번 하나</b>로 필지 경계 · 지목 · 용도지역 · 걸친 지구를 브이월드에서 읽고, 시 · 군 <b>조례 건폐율 · 용적률</b>과 국토계획법 <b>제84조(둘 이상 용도지역에 걸친 대지)</b>를 적용해 최대 건축면적 · 연면적을 계산한 뒤, 건축물대장과 함께 <b>A4 대지분석서 · DXF(캐드) · JSON</b>으로 정리하는 도구입니다. 근거는 「국토의 계획 및 이용에 관한 법률」 제77조 · 제78조 · 제84조, 같은 법 시행령 제84조 · 제85조 · 제94조, 전북 · 전남 · 충남 51개 시 · 군 도시 · 군계획 조례입니다.</p>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">내용</th></tr></thead><tbody><tr><td class="">대상 프로그램</td><td class="">대지분석 <b>MANMIN Ver-6.1</b>(v6.1.1) — 탭 막대 「📘 매뉴얼」 단추로 이 문서가 열립니다</td></tr><tr><td class="">접속 주소</td><td class=""><a href="https://manminkim-eng.github.io/Site-Analysis/" target="_blank" rel="noopener">manminkim-eng.github.io/Site-Analysis</a></td></tr><tr><td class="">매뉴얼 판</td><td class=""><b>Ver-6.1</b> · 2026-11-30 · 작성 김만민 건축사(㈜대성건축사사무소)</td></tr><tr><td class="">내려받기</td><td class=""><a href="대지분석_사용자매뉴얼_Ver-6.1.pdf" download>PDF(A4)</a> · <a href="../index.html">대지분석 열기</a></td></tr><tr><td class="">먼저 할 일</td><td class=""><b>인증키</b> — 지도 · 검색에는 브이월드 키(필수), 건축물대장에는 공공데이터포털 키(선택)가 필요합니다. 키는 <b>각자 무료로 받아</b> 자기 기기에 넣습니다(<a href="#ch2">2장</a>)</td></tr><tr><td class="">예제</td><td class="">그림은 시험용 합성 필지 「전북특별자치도 익산시 시험동 12-3」(대장면적 605 ㎡, 제2종일반주거 + 자연녹지)로 캡처했습니다 — <b>가중평균 49.34 % / 210.02 % · 최대 건축면적 298.49 ㎡ · 최대 연면적 1,270.60 ㎡</b>. 실제 키 화면은 익산시 영등동 800 조회 화면입니다</td></tr><tr><td class="">읽는 순서</td><td class="">처음이면 1장 → <b>2장(키 받기)</b> → 3장(따라하기). 허가 검토 전에는 5장(기술기준) · 6장(실무)</td></tr></tbody></table></div></div>
+<div class="note"><b>표기</b>그림 위 주황색 번호(①②…)는 그림 아래 범례 번호와 같습니다. 그림을 누르면 크게 볼 수 있습니다. 「법」은 국토의 계획 및 이용에 관한 법률, 「시행령」은 같은 법 시행령, 「조례」는 시 · 군 도시 · 군계획 조례입니다. 면적 단위는 ㎡, 비율은 %입니다.</div>
+<div class="warn"><b>책임 한계 — 계획 단계 참고 자료</b>경계 · 도형면적은 연속지적도에서 읽은 <b>참고값</b>입니다. 면적은 토지대장, 경계는 지적측량이 확정 근거입니다. 용도지역 · 지구 · 구역과 조례는 <b>토지이용계획확인서(토지이음 eum.go.kr)</b>와 관할 기관으로 확인하십시오. 조례 단서 · 지구단위계획 · 용도지구 별도 기준과 시행령 특례는 계산에 넣지 않습니다(<a href="#s5-5">5-5</a>).</div>
+</section>
+<section class="ch" id="ch1"><h2><span class="n">01</span>한눈에 보기</h2>
+<p class="lead">설치 없이 브라우저에서 바로 실행되는 단일 페이지 앱(PWA)입니다. 인증키와 입력값은 <b>이 기기 브라우저에만</b> 저장되고, 조회는 브라우저가 브이월드 · 공공데이터포털에 직접 요청합니다(MANMIN 서버 없음).</p>
+<div class="cards">
+<div class="card"><h5>지번 → 필지</h5><p>브이월드 검색 · 연속지적도로 경계 · 지목 · PNU · 공시지가 · 도로 접면 · 대지 안 건물</p></div>
+<div class="card"><h5>용도지역 겹침</h5><p>필지와 용도지역 도형이 겹치는 면적을 계산 — 걸친 지구 · 지구단위계획 · 도시계획시설 경고</p></div>
+<div class="card"><h5>조례 + 제84조</h5><p>51개 시 · 군 조례 값 내장 · 가중평균 / 각각 적용 / 산출 보류 자동 판정</p></div>
+<div class="card"><h5>대지분석서</h5><p>A4 인쇄 · PDF · JPG, 현황도 DXF(캐드), 원자료 JSON — 건축물대장 표제부 · 층별개요 포함</p></div>
+</div>
+<h3 id="s1-1">1-1. 화면 구성</h3>
+<figure class="shot" id="fig-s01_overview"><div class="frame"><img src="images/s01_overview.webp" width="1440" height="900" loading="lazy" alt="전체 화면 — 대지 조회 · 검토 탭(예제)"><span class="pin" style="left:5.26%;top:13.49%">1</span><span class="pin" style="left:5.26%;top:19.93%">2</span><span class="pin" style="left:13.32%;top:25.27%">3</span><span class="pin" style="left:13.32%;top:33.86%">4</span><span class="pin" style="left:13.32%;top:47.51%">5</span><span class="pin" style="left:13.32%;top:73.19%">6</span></div><figcaption><span class="fno">S01</span>전체 화면 — 대지 조회 · 검토 탭(예제)</figcaption><ol class="legend"><li><b>1</b><span>작업 탭 · 📘 매뉴얼</span></li><li><b>2</b><span>요약 띠 — 지번 · 대지 · 용도지역 · 건폐율 · 용적률</span></li><li><b>3</b><span>계획 단계 참고 자료 안내</span></li><li><b>4</b><span>대지 규모 검토 — 최대 연면적</span></li><li><b>5</b><span>① 지번 검색 · 키 설정</span></li><li><b>6</b><span>② 지도</span></li></ol></figure>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">영역</th><th class="">내용</th></tr></thead><tbody><tr><td class="">요약 띠</td><td class="">지번 · 대지면적 · 용도지역 · 건폐율 · 용적률을 한 줄로 — 산출 보류면 「확인 필요」</td></tr><tr><td class="">안내</td><td class="">「계획 단계 참고 자료」 — 경계 · 도형면적은 참고값, 확정은 토지대장 · 토지이음</td></tr><tr><td class="">대지 규모 검토</td><td class="">맨 위 갈색 띠 — 최대 건축면적 · 최대 연면적(용적률 산정용) 요약</td></tr><tr><td class="">① 지번 검색</td><td class="">지번 입력 · 검색 · 「⚙ 키 설정」(<a href="#s2-6">2-6</a>)</td></tr><tr><td class="">② 지도 ~</td><td class="">지도 → 토지 개요 → 용도지역 · 지구 → 규모 검토 → 건축물대장 → 건물개요</td></tr></tbody></table></div></div>
+<h3 id="s1-2">1-2. 작업 탭</h3>
+<figure class="shot" id="fig-s02_tabs"><div class="frame"><img src="images/s02_tabs.webp" width="1440" height="138" loading="lazy" alt="작업 탭"><span class="pin" style="left:6.82%;top:86.33%">1</span><span class="pin" style="left:16.11%;top:86.33%">2</span><span class="pin" style="left:27.05%;top:86.33%">3</span><span class="pin" style="left:86.34%;top:86.33%">4</span></div><figcaption><span class="fno">S02</span>작업 탭</figcaption><ol class="legend"><li><b>1</b><span>대지 조회 · 검토</span></li><li><b>2</b><span>대지분석서 미리보기(A4)</span></li><li><b>3</b><span>법적 근거 · 기준표</span></li><li><b>4</b><span>📘 매뉴얼</span></li></ol></figure>
+<p>「🗺 대지 조회 · 검토」에서 입력하고, 「📄 대지분석서 미리보기」에서 A4로 출력하며, 「⚖️ 법적 근거 · 기준표」에서 시행령 상한과 조례 51곳 표를 봅니다. 「📘 매뉴얼」은 새 탭으로 이 문서를 엽니다(인터넷 연결이 없으면 열지 않고 안내).</p>
+<h3 id="s1-3">1-3. 설치·보관·매뉴얼</h3>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">내용</th></tr></thead><tbody><tr><td class="">설치</td><td class="">휴대전화 · PC 브라우저의 「홈 화면에 추가」 · 「앱 설치」 — 앱 화면은 오프라인에서도 열리지만 <b>지도 · 지번 조회 · 대장 조회는 인터넷이 필요</b>합니다. 매뉴얼은 온라인 전용</td></tr><tr><td class="">보관</td><td class="">대지분석서를 PDF · JPG로 저장하고, 현황도는 DXF로 캐드에 가져갑니다. JSON은 원자료 기록용(키는 들어가지 않음)</td></tr><tr><td class="">다른 도구로</td><td class="">계산이 끝나면 지번 · 면적 · 용도지역 · 경계를 이 기기에 저장(MANMIN_SITE_V1)해 다른 MANMIN 도구가 읽을 수 있게 합니다(<a href="#s4-8">4-8</a>)</td></tr></tbody></table></div></div>
+</section>
+<section class="ch" id="ch2"><h2><span class="n">02</span>인증키 받기</h2>
+<p class="lead">이 도구는 국가가 무료로 여는 두 가지 오픈API를 씁니다. 키는 <b>사람마다 따로</b> 받습니다 — 다른 사람의 키를 빌려 쓰면 그 사람의 하루 사용량을 쓰게 되고, 키가 노출될 수 있습니다. 두 곳 모두 가입 · 신청 · 동의는 <b>본인이 직접</b> 합니다.</p>
+<h3 id="s2-1">2-1. 키 두 가지</h3>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">키</th><th class="">필요</th><th class="">쓰는 곳</th><th class="">받는 곳</th><th class="">절</th></tr></thead><tbody><tr><td class="">브이월드 인증키</td><td class=""><b>필수</b></td><td class="">지번 검색 · 배경지도 · 항공사진 · 연속지적도 · 건물 · 용도지역 · 지구</td><td class="">브이월드(vworld.kr) — 국토교통부 공간정보 오픈플랫폼</td><td class=""><a href="#s2-2">2-2</a> · <a href="#s2-3">2-3</a></td></tr><tr><td class="">공공데이터포털 일반 인증키</td><td class="">선택</td><td class="">건축물대장 표제부 · 층별개요(⑥ 건축물대장 칸)</td><td class="">공공데이터포털(data.go.kr) — 국토교통부_건축HUB_건축물대장정보 서비스</td><td class=""><a href="#s2-4">2-4</a> · <a href="#s2-5">2-5</a></td></tr></tbody></table></div></div>
+<div class="tip"><b>키 없이도</b>브이월드 키가 없어도 용도지역 · 면적을 <b>직접 입력</b>하면 규모 검토와 A4는 됩니다(<a href="#s4-6">4-6</a>). 공공데이터포털 키가 없으면 건축물대장 칸만 비어 있습니다.</div>
+
+<h3 id="s2-2">2-2. 브이월드 가입·로그인</h3>
+<ol class="steps">
+<li><b class="t">① 접속</b>브라우저에서 <b>www.vworld.kr</b>을 열고 오른쪽 위 「로그인」(또는 「마이포털」)을 누릅니다.</li>
+<li><b class="t">② 로그인 방식 고르기</b>「정부 통합로그인」(모바일 신분증 · 간편 인증 · 공동인증서 · 금융인증서 · 민간ID) 또는 「브이월드 아이디 로그인」 중 하나로 로그인합니다.</li>
+<li><b class="t">③ 처음이면 사용자 등록</b>화면의 「아직 정부 통합인증(Any-ID) 사용자가 아니신가요? 사용자 등록」에서 가입한 뒤 로그인합니다. 간편 인증(네이버 · 카카오 등)으로 바로 들어갈 수도 있습니다.</li>
+</ol>
+<figure class="shot" id="fig-k01_vw_login"><div class="frame"><img src="images/k01_vw_login.webp" width="1140" height="698" loading="lazy" alt="브이월드 로그인 화면 — 정부 통합로그인 · 브이월드 아이디 로그인"></div><figcaption><span class="fno">K01</span>브이월드 로그인 화면 — 정부 통합로그인 · 브이월드 아이디 로그인</figcaption><ol class="legend"><li><b>1</b><span>정부 통합로그인 — 모바일 신분증 · 간편 인증 · 공동인증서 · 금융인증서 · 민간ID</span></li><li><b>2</b><span>처음이면 「사용자 등록」</span></li><li><b>3</b><span>브이월드 아이디 로그인</span></li></ol></figure>
+
+<h3 id="s2-3">2-3. 브이월드 인증키 발급</h3>
+<ol class="steps">
+<li><b class="t">① 메뉴</b>위 메뉴 「오픈API」 → 「인증키발급」을 누릅니다(같은 메뉴의 「인증키관리」에서 받은 키를 봅니다).</li>
+<li><b class="t">② 약관 동의</b>신청서 위쪽 이용약관을 읽고 동의 칸에 표시합니다.</li>
+<li><b class="t">③ 신청서 작성</b>아래 표대로 채웁니다. <b>서비스URL이 가장 중요</b>합니다 — 키는 적은 주소에서만 작동합니다.</li>
+<li><b class="t">④ 발급</b>맨 아래 「발급」을 누릅니다. 발급된 키는 「오픈API → 인증키관리」(마이포털)에서 확인 · 복사합니다. 한 계정에서 키는 <b>최대 10개</b>까지 받을 수 있습니다.</li>
+</ol>
+<div class="pair"><div><figure class="shot" id="fig-k02_vw_menu"><div class="frame"><img src="images/k02_vw_menu.webp" width="1350" height="698" loading="lazy" alt="「오픈API」 메뉴 — 인증키발급 · 인증키관리"></div><figcaption><span class="fno">K02</span>「오픈API」 메뉴 — 인증키발급 · 인증키관리</figcaption><ol class="legend"><li><b>1</b><span>오픈API → 인증키발급</span></li><li><b>2</b><span>인증키관리 — 받은 키 확인 · 복사</span></li></ol></figure></div><div><figure class="shot" id="fig-k03_vw_form"><div class="frame"><img src="images/k03_vw_form.webp" width="760" height="698" loading="lazy" alt="인증키 발급 신청서(예시 값 — 동의 · 발급은 본인)"></div><figcaption><span class="fno">K03</span>인증키 발급 신청서(예시 값 — 동의 · 발급은 본인)</figcaption><ol class="legend"><li><b>1</b><span>약관 동의</span></li><li><b>2</b><span>서비스명 · 분류 · 유형</span></li><li><b>3</b><span>서비스URL</span></li><li><b>4</b><span>서비스 설명</span></li><li><b>5</b><span>활용 API</span></li><li><b>6</b><span>사용기관 · 활용사례 공개</span></li><li><b>7</b><span>발급</span></li></ol></figure></div></div>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">칸</th><th class="">이렇게 넣습니다</th></tr></thead><tbody><tr><td class="">서비스명</td><td class="">자유롭게 — 예) 「MANMIN 대지분석(Site-Analysis)」</td></tr><tr><td class="">서비스분류</td><td class="">예) 「국토관리」</td></tr><tr><td class="">서비스유형</td><td class=""><b>웹사이트</b> (그 밖에 APP · 기타)</td></tr><tr><td class="">서비스URL</td><td class=""><b>https://manminkim-eng.github.io</b> — 이 도구를 여는 주소의 앞부분(도메인)까지. 끝의 「/Site-Analysis/」는 적지 않습니다</td></tr><tr><td class="">서비스설명</td><td class="">개요 · 서비스 대상 · 목적을 짧게 — 예) 「지번으로 필지 · 용도지역을 조회해 건폐율 · 용적률을 검토하는 계획 단계 도구 / 대상: 설계 실무 / 목적: 대지 검토」</td></tr><tr><td class="">활용API</td><td class=""><b>WMTS/TMS API</b>(배경지도 · 항공사진) · <b>2D데이터 API</b>(연속지적도 · 용도지역 · 건물) · <b>검색 API</b>(지번 검색) — 이 세 가지에 표시</td></tr><tr><td class="">사용기관</td><td class="">민간 또는 공공 · 기관(회사)명</td></tr><tr><td class="">활용사례공개</td><td class="">공개 동의 여부 — 선택</td></tr></tbody></table></div></div></div>
+<div class="note"><b>브이월드 약관의 순서</b>브이월드 이용약관(오픈API)은 로그인 → 약관 동의 → 도메인 등 기재 → <b>개발키 신청 → 운영키 신청</b> 순서를 둡니다. 개인 · 사무실 검토용으로 쓰는 경우 발급받은 키로 바로 조회되는지 먼저 확인하고, 사용 기간 · 전환 안내가 오면 브이월드 「인증키관리」의 안내를 따릅니다.</div>
+<div class="warn"><b>점검 공지</b>2026-11-25 ~ 11-29에 브이월드가 신규 키 발급을 긴급 점검으로 멈춘 적이 있습니다. 「인증키발급」이 공지로 넘어가면 브이월드 공지사항에서 재개 안내를 확인하십시오.</div>
+
+<h3 id="s2-4">2-4. 공공데이터포털 가입</h3>
+<p>건축물대장까지 보려면 공공데이터포털 키를 받습니다(선택). <b>www.data.go.kr</b> 오른쪽 위 「회원가입」을 누르면 5단계로 진행됩니다.</p>
+<figure class="shot" id="fig-k04_dg_join"><div class="frame"><img src="images/k04_dg_join.webp" width="840" height="698" loading="lazy" alt="공공데이터포털 회원가입 — 5단계"></div><figcaption><span class="fno">K04</span>공공데이터포털 회원가입 — 5단계</figcaption><ol class="legend"><li><b>1</b><span>회원구분 → 약관동의 → 정보입력 → 본인인증 → 가입완료</span></li><li><b>2</b><span>일반회원(만 14세 이상 내국인) · 어린이 회원 · 기업회원</span></li></ol></figure>
+
+<h3 id="s2-5">2-5. 건축물대장 활용신청</h3>
+<ol class="steps">
+<li><b class="t">① 검색</b>로그인한 뒤 검색창에 「건축물대장」을 넣고, 오픈API 목록에서 <b>「국토교통부_건축HUB_건축물대장정보 서비스」</b>를 고릅니다(「건축인허가정보 서비스」와 헷갈리지 않게).</li>
+<li><b class="t">② 조건 확인</b>상세 화면의 「이용 조건 및 라이선스 정보」 — 비용 <b>무료</b>, 심의유형 <b>개발단계 · 운영단계 모두 자동승인</b>, 트래픽 <b>개발계정 10,000</b>(운영계정은 활용사례 등록 뒤 증가 신청).</li>
+<li><b class="t">③ 활용신청</b>「활용신청」 → 활용 목적을 적고, 상세기능 <b>표제부 · 층별개요</b>를 꼭 고릅니다(총괄표제부 · 기본개요 · 지역지구구역도 함께 골라 두면 좋습니다) → 라이선스 동의 → 신청.</li>
+<li><b class="t">④ 승인 · 키 확인</b>자동승인이라 바로 승인됩니다(개발계정 기간 2년 — 2026-11-30 신청 사례 만료 2028-11-30). 「마이페이지」의 Open API 활용신청 현황에서 해당 서비스를 열어 <b>일반 인증키</b>를 복사합니다. Decoding · Encoding 어느 쪽을 넣어도 됩니다.</li>
+</ol>
+<figure class="shot" id="fig-k05_dg_search"><div class="frame"><img src="images/k05_dg_search.webp" width="1180" height="698" loading="lazy" alt="「건축물대장」 검색 결과 — 국토교통부_건축HUB_건축물대장정보 서비스 · 활용신청"></div><figcaption><span class="fno">K05</span>「건축물대장」 검색 결과 — 국토교통부_건축HUB_건축물대장정보 서비스 · 활용신청</figcaption><ol class="legend"><li><b>1</b><span>국토교통부_건축HUB_건축물대장정보 서비스</span></li><li><b>2</b><span>활용신청</span></li></ol></figure>
+<div class="pair"><div><figure class="shot" id="fig-k06_dg_detail"><div class="frame"><img src="images/k06_dg_detail.webp" width="1165" height="603" loading="lazy" alt="상세 화면 — 활용신청 · 기본 정보"></div><figcaption><span class="fno">K06</span>상세 화면 — 활용신청 · 기본 정보</figcaption></figure></div><div><figure class="shot" id="fig-k07_dg_terms"><div class="frame"><img src="images/k07_dg_terms.webp" width="1165" height="603" loading="lazy" alt="이용 조건 — 무료 · 자동승인 · 개발계정 10,000"></div><figcaption><span class="fno">K07</span>이용 조건 — 무료 · 자동승인 · 개발계정 10,000</figcaption></figure></div></div>
+<div class="note"><b>승인 직후</b>공공데이터포털은 승인 직후 키가 실제로 작동하기까지 시간이 걸릴 수 있습니다. 대장 조회가 「인증 오류」로 나오면 잠시 뒤 다시 조회합니다.</div>
+
+<h3 id="s2-6">2-6. 도구에 키 넣기</h3>
+<figure class="shot" id="fig-s03_keys"><div class="frame"><img src="images/s03_keys.webp" width="1092" height="344" loading="lazy" alt="「⚙ 키 설정 — 이 기기 브라우저에만 저장」 칸"><span class="pin" style="left:3.24%;top:26.35%">1</span><span class="pin" style="left:91.19%;top:26.35%">2</span><span class="pin" style="left:4.43%;top:53.41%">3</span><span class="pin" style="left:18.72%;top:60.38%">4</span><span class="pin" style="left:18.72%;top:72.86%">5</span></div><figcaption><span class="fno">S03</span>「⚙ 키 설정 — 이 기기 브라우저에만 저장」 칸</figcaption><ol class="legend"><li><b>1</b><span>지번 입력 — 「시 · 군 + 동 · 리 + 번지」</span></li><li><b>2</b><span>검색</span></li><li><b>3</b><span>⚙ 키 설정 — 저장 상태</span></li><li><b>4</b><span>브이월드 인증키(필수)</span></li><li><b>5</b><span>공공데이터포털 키(선택)</span></li></ol></figure>
+<ol class="steps">
+<li><b class="t">① 열기</b>「① 지번 검색」 아래 「⚙ 키 설정」을 눌러 펼칩니다.</li>
+<li><b class="t">② 붙여넣기</b>브이월드 키를 「브이월드 인증키」 칸에, 공공데이터포털 일반 인증키를 그 아래 칸에 붙여 넣고 「저장」을 누릅니다.</li>
+<li><b class="t">③ 확인</b>머리 줄에 「브이월드 저장됨」 · 「공공데이터 저장됨」이 초록으로 표시됩니다. 칸을 접어 두면 키 글자가 화면에 보이지 않습니다.</li>
+</ol>
+<div class="keybox"><h5>키는 어디에 저장되나</h5>이 기기 · 이 브라우저의 저장소(localStorage)에만 있습니다. 대지분석서 · DXF · JSON · 다른 도구로 넘기는 값(MANMIN_SITE_V1)에는 <b>키가 들어가지 않습니다</b>. 다른 PC · 휴대전화에서 쓰려면 그 기기에서 한 번 더 넣습니다. 지울 때는 「지우기」.<br><b>판이 올라가도(v6.1.x 업데이트) 키는 그대로 남습니다</b> — 업데이트는 화면 캐시만 바꾸고 키 저장소는 건드리지 않습니다. 다시 넣어야 하는 경우는 다른 기기 · 브라우저, 브라우저의 사이트 데이터(쿠키 등) 삭제, 시크릿 창, 키 재발급뿐입니다.</div>
+
+<h3 id="s2-7">2-7. 키 관리·주의</h3>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">내용</th></tr></thead><tbody><tr><td class="">주소가 다르면</td><td class="">브이월드 키는 신청서의 서비스URL에서만 작동합니다. 이 도구(github.io) 말고 PC에 내려받아 localhost로 시험하려면 그 주소로 키를 따로 받습니다</td></tr><tr><td class="">키 공유 금지</td><td class="">키를 메신저 · 메일 · 화면 캡처로 남에게 보내지 않습니다. 각자 받은 키를 각자 기기에 넣습니다</td></tr><tr><td class="">노출됐을 때</td><td class="">브이월드 「인증키관리」 · 공공데이터포털 「마이페이지」에서 키를 폐기(재발급)하고 새 키를 넣습니다</td></tr><tr><td class="">사용량</td><td class="">공공데이터포털 개발계정은 하루 10,000건 — 대지 검토 용도로는 충분합니다</td></tr></tbody></table></div></div>
+</section>
+<section class="ch" id="ch3"><h2><span class="n">03</span>따라하기</h2>
+<p class="lead">실제 키를 넣은 상태에서 지번 하나를 조회하는 순서입니다. 아래 그림은 <b>익산시 영등동 800</b> 실제 조회 화면입니다.</p>
+<ol class="steps">
+<li><b class="t">① 키 설정</b>처음 한 번 — <a href="#s2-6">2-6</a>대로 키를 넣습니다.</li>
+<li><b class="t">② 지번 검색</b>「시 · 군 + 동 · 리 + 번지」(예: 「익산시 영등동 800」)를 넣고 「🔎 검색」 → 아래에 후보가 뜨면 눌러 고릅니다.</li>
+<li><b class="t">③ 지도 · 필지</b>본건 필지가 빨간 선으로 표시되고, 용도지역(초록 점선) · 지구단위계획 · 도시계획시설 · 건물(층수)이 겹쳐 보입니다. 배경을 항공사진으로 바꿔 현황을 봅니다.</li>
+<li><b class="t">④ 대장면적 · 지역</b>「토지 개요」의 대장면적 칸에 토지대장 면적을 넣습니다(비우면 도형면적 참고값). 「규모 검토」의 시 · 도 · 시 · 군이 자동으로 맞춰졌는지 봅니다.</li>
+<li><b class="t">⑤ 결과 · 판정</b>용도지역별 건폐율 · 용적률 · 기준(조례) → 적용 방식(단일 · 가중평균 · 각각) → <b>최대 건축면적 · 최대 연면적</b>. 걸친 지구 경고를 읽습니다.</li>
+<li><b class="t">⑥ 건축물대장 · 출력</b>「표제부 불러오기」(공공데이터포털 키) → 「📄 대지분석서 미리보기」에서 인쇄 / PDF · JPG · DXF · JSON.</li>
+</ol>
+<div class="pair"><div><figure class="shot" id="fig-l01_search"><div class="frame"><img src="images/l01_search.webp" width="1070" height="698" loading="lazy" alt="② 지번 검색 — 후보 1건(실제 키)"></div><figcaption><span class="fno">L01</span>② 지번 검색 — 후보 1건(실제 키)</figcaption></figure></div><div><figure class="shot" id="fig-l02_map"><div class="frame"><img src="images/l02_map.webp" width="895" height="530" loading="lazy" alt="③ 지도 — 본건 필지 · 용도지역 · 건물"></div><figcaption><span class="fno">L02</span>③ 지도 — 본건 필지 · 용도지역 · 건물</figcaption></figure></div></div>
+<div class="pair"><div><figure class="shot" id="fig-l03_aerial"><div class="frame"><img src="images/l03_aerial.webp" width="895" height="530" loading="lazy" alt="③ 항공사진 배경"></div><figcaption><span class="fno">L03</span>③ 항공사진 배경</figcaption></figure></div><div><figure class="shot" id="fig-l04_result"><div class="frame"><img src="images/l04_result.webp" width="895" height="503" loading="lazy" alt="④⑤ 토지 개요 · 규모 검토 결과"></div><figcaption><span class="fno">L04</span>④⑤ 토지 개요 · 규모 검토 결과</figcaption></figure></div></div>
+<div class="tip"><b>예제 결과 읽기</b>영등동 800은 제2종일반주거지역 한 곳에만 걸쳐 「단일 용도지역」으로 판정되고, 익산시 조례 60 % · 250 %가 대지 전체에 적용됩니다. 둘 이상 용도지역에 걸친 경우는 <a href="#s4-4">4-4</a>의 합성 예제를 보십시오.</div>
+</section>
+<section class="ch" id="ch4"><h2><span class="n">04</span>탭별 기능 상세</h2>
+<h3 id="s4-1">4-1. 지번 검색·지도</h3>
+<figure class="shot" id="fig-s04_map_nokey"><div class="frame"><img src="images/s04_map_nokey.webp" width="1092" height="590" loading="lazy" alt="지도 — 키가 없을 때 안내와 조작 단추"><span class="pin" style="left:3.33%;top:18.08%">1</span><span class="pin" style="left:93.62%;top:19.44%">2</span><span class="pin" style="left:3.24%;top:91.82%">3</span></div><figcaption><span class="fno">S04</span>지도 — 키가 없을 때 안내와 조작 단추</figcaption><ol class="legend"><li><b>1</b><span>키가 없을 때 안내 — 아래 표에 직접 입력 가능</span></li><li><b>2</b><span>확대 · 축소 · 본건으로</span></li><li><b>3</b><span>배경지도 · 항공사진 · 레이어 켜고 끄기</span></li></ol></figure>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">내용</th></tr></thead><tbody><tr><td class="">검색</td><td class="">브이월드 검색 API — 후보가 여러 건이면 목록에서 고릅니다. 다른 지번으로 바꾸면 앞 지번의 대장 · 대장면적 · 직접 입력 줄은 비워집니다</td></tr><tr><td class="">지도 조작</td><td class="">＋ · － 확대 축소, ◎ 본건으로 돌아가기, 필지를 눌러 본건을 바꿀 수 있습니다</td></tr><tr><td class="">배경 · 레이어</td><td class="">배경지도 / 항공사진, 필지 · 건물(층수) · 용도지역 · 지구단위계획 · 도시계획시설(도로) 켜고 끄기 — 아래 줄에 읽은 도형 수(필지 · 건물 · 용도지역 · 지구단위계획)</td></tr></tbody></table></div></div>
+<h3 id="s4-2">4-2. 토지 개요·대장면적</h3>
+<figure class="shot" id="fig-s05_land"><div class="frame"><img src="images/s05_land.webp" width="550" height="344" loading="lazy" alt="토지 개요 — 도형면적(참고)과 대장면적"><span class="pin" style="left:6.04%;top:28.57%">1</span><span class="pin" style="left:6.04%;top:76.04%">2</span><span class="pin" style="left:6.04%;top:87.37%">3</span></div><figcaption><span class="fno">S05</span>토지 개요 — 도형면적(참고)과 대장면적</figcaption><ol class="legend"><li><b>1</b><span>토지 개요 — 소재지 · PNU · 지목 · 도형면적 · 공시지가 · 도로 접면</span></li><li><b>2</b><span>대장면적(토지대장 값)</span></li><li><b>3</b><span>대장면적 환산 안내</span></li></ol></figure>
+<p>소재지 · PNU · 지목 · <b>도형면적(참고, EPSG:5186 TM 환산)</b> · 공시지가 · 도로 접면(지목 「도」 필지와 맞닿음) · 대지 안 건물을 보여 줍니다. <b>대장면적</b>(토지대장 값)을 넣으면 계산은 대장면적 기준이 되고, 용도지역 부분 면적도 그 비율로 환산합니다 — 예제: 대장면적 605.00 ㎡ · 도형면적 600.52 ㎡ · 차이 4.48 ㎡ (0.74%) — 부분 면적을 대장면적 비율로 환산.</p>
+<h3 id="s4-3">4-3. 용도지역·지구</h3>
+<figure class="shot" id="fig-s06_zone"><div class="frame"><img src="images/s06_zone.webp" width="550" height="415" loading="lazy" alt="용도지역별 면적과 걸친 지구 경고"><span class="pin" style="left:6.04%;top:24.19%">1</span><span class="pin" style="left:6.04%;top:48.47%">2</span><span class="pin" style="left:6.04%;top:63.48%">3</span></div><figcaption><span class="fno">S06</span>용도지역별 면적과 걸친 지구 경고</figcaption><ol class="legend"><li><b>1</b><span>용도지역별 면적 — 출처 「도형」 · 「직접」</span></li><li><b>2</b><span>용도지역 직접 추가</span></li><li><b>3</b><span>대지에 걸친 지구 · 계획 경고</span></li></ol></figure>
+<p>필지와 용도지역 도형이 겹치는 면적을 계산해 표로 보여 줍니다(출처 「도형」). 지도에 없는 지역은 「+ 용도지역 직접 추가」로 넣습니다(출처 「직접」). 대지에 걸친 지구 · 계획 · 도시계획시설은 아래 경고로 따로 알립니다 — 예: 경관지구(조례로 건폐율 · 높이 제한 가능), 도시 · 군계획시설(그 부분은 대지면적에서 제외될 수 있음 — 「건축법 시행령」 제119조제1항제1호나목).</p>
+<h3 id="s4-4">4-4. 규모 검토</h3>
+<figure class="shot" id="fig-s07_scale"><div class="frame"><img src="images/s07_scale.webp" width="550" height="613" loading="lazy" alt="규모 검토 — 예제(제2종일반주거 + 자연녹지, 가중평균)"><span class="pin" style="left:6.04%;top:18.09%">1</span><span class="pin" style="left:51.31%;top:18.09%">2</span><span class="pin" style="left:6.04%;top:25.60%">3</span><span class="pin" style="left:6.13%;top:41.95%">4</span><span class="pin" style="left:6.04%;top:57.37%">5</span><span class="pin" style="left:6.04%;top:72.68%">6</span><span class="pin" style="left:6.04%;top:86.55%">7</span></div><figcaption><span class="fno">S07</span>규모 검토 — 예제(제2종일반주거 + 자연녹지, 가중평균)</figcaption><ol class="legend"><li><b>1</b><span>시 · 도</span></li><li><b>2</b><span>시 · 군(조례 51곳)</span></li><li><b>3</b><span>띠 상업지역 660 ㎡ 기준</span></li><li><b>4</b><span>용도지역별 건폐율 · 용적률 · 기준</span></li><li><b>5</b><span>적용 방식 — 가중평균 · 각각 · 보류</span></li><li><b>6</b><span>최대 건축면적 · 최대 연면적</span></li><li><b>7</b><span>조례 근거 · 경고</span></li></ol></figure>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">용도지역</th><th class="">면적(㎡)</th><th class="">건폐율(%)</th><th class="">용적률(%)</th><th class="">기준</th></tr></thead><tbody><tr><td class="">제2종일반주거지역</td><td class="">443.73</td><td class="">60</td><td class="">250</td><td class="">조례</td></tr><tr><td class="">자연녹지지역</td><td class="">161.27</td><td class="">20</td><td class="">100</td><td class="">조례</td></tr><tr><td class="">적용(가중평균)</td><td class="">605.00</td><td class="">49.34</td><td class="">210.02</td><td class="">제84조제1항</td></tr></tbody></table></div></div></div>
+<div class="eq">가중 건폐율 = (443.73 × 60 + 161.27 × 20) ÷ 605.00 = <b>49.34 %</b>
+최대 건축면적 = 605.00 × 49.34 % = <b>298.49 ㎡</b> · 최대 연면적(용적률 산정용) = 605.00 × 210.02 % = <b>1,270.60 ㎡</b></div>
+<p>판정 문구: 「둘 이상 용도지역 — 가중평균 (법 제84조제1항 · 시행령 제94조) 가장 작은 부분 자연녹지지역 161.27 ㎡ ≤ 기준 330 ㎡ → 건폐율 · 용적률은 면적 가중평균, 그 밖의 건축 제한은 가장 넓은 부분인 제2종일반주거지역 규정.」 — 적용 조례: 익산시 도시계획 조례 제55조·제60조(시행 2025-12-31). 「도로변에 띠 모양으로 지정된 상업지역에 걸침」 칸에 표시하면 기준 규모가 660 ㎡가 됩니다(시행령 제94조 단서).</p>
+<div class="warn"><b>660 ㎡ 칸 주의</b>도시관리계획상 <b>도로변에 띠 모양으로 지정된 상업지역</b>임을 토지이음 · 도시관리계획 결정도면으로 확인한 경우에만 표시합니다. 그냥 상업지역에 걸친 대지에 표시하면 330 ㎡ 기준 대신 660 ㎡ 예외를 잘못 적용해 가중평균 여부가 달라질 수 있습니다.</div>
+<h3 id="s4-5">4-5. 산출 보류 두 가지</h3>
+<p>한도가 실제보다 크게 나올 위험이 있으면 <b>계산하지 않고 「확인 필요 — 산출 보류」</b>로 멈춥니다. 최대 건축면적 · 연면적은 「—」, 다른 도구용 저장값도 지웁니다.</p>
+<div class="pair"><div><figure class="shot" id="fig-s10_hold_unread"><div class="frame"><img src="images/s10_hold_unread.webp" width="1092" height="760" loading="lazy" alt="보류 ① 용도지역 이름을 판독하지 못한 부분 159.99 ㎡"><span class="pin" style="left:3.24%;top:75.45%">1</span><span class="pin" style="left:52.87%;top:39.07%">2</span><span class="pin" style="left:52.87%;top:54.14%">3</span></div><figcaption><span class="fno">S10</span>보류 ① 용도지역 이름을 판독하지 못한 부분 159.99 ㎡</figcaption><ol class="legend"><li><b>1</b><span>용도지역 이름을 판독하지 못한 부분</span></li><li><b>2</b><span>산출 보류 — 확인 필요</span></li><li><b>3</b><span>최대 건축면적 · 연면적 비움</span></li></ol></figure></div><div><figure class="shot" id="fig-s11_hold_sum"><div class="frame"><img src="images/s11_hold_sum.webp" width="1092" height="651" loading="lazy" alt="보류 ② 부분 면적 합계 900 ㎡ ≠ 대지면적 1,000 ㎡"><span class="pin" style="left:3.24%;top:68.18%">1</span><span class="pin" style="left:52.87%;top:51.98%">2</span></div><figcaption><span class="fno">S11</span>보류 ② 부분 면적 합계 900 ㎡ ≠ 대지면적 1,000 ㎡</figcaption><ol class="legend"><li><b>1</b><span>직접 넣은 부분 면적 500 + 400 = 900 ㎡</span></li><li><b>2</b><span>대지면적 1,000 ㎡와 다름 → 산출 보류</span></li></ol></figure></div></div>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">보류</th><th class="">조건</th><th class="">해결</th></tr></thead><tbody><tr><td class="">① 판독 못한 부분</td><td class="">용도지역 도형 중 이름이 비어 있는 부분이 max(1 ㎡, 대지의 1 %) 이상</td><td class="">그 부분의 용도지역을 ④ 표에 직접 추가하거나 면적을 맞춘 뒤 다시 계산</td></tr><tr><td class="">② 면적 합계 불일치</td><td class="">용도지역 부분 면적 합계 ≠ 대지면적(가중평균의 분모는 전체 대지면적 — 법 제84조제1항)</td><td class="">빠진 부분을 채우거나 면적을 맞춤</td></tr></tbody></table></div></div>
+<h3 id="s4-6">4-6. 키 없이 직접 입력</h3>
+<figure class="shot" id="fig-s12_direct"><div class="frame"><img src="images/s12_direct.webp" width="1092" height="573" loading="lazy" alt="키 없이 — 제2종일반주거 330 ㎡ 직접 입력"><span class="pin" style="left:3.24%;top:74.78%">1</span><span class="pin" style="left:52.92%;top:44.79%">2</span><span class="pin" style="left:52.87%;top:60.68%">3</span></div><figcaption><span class="fno">S12</span>키 없이 — 제2종일반주거 330 ㎡ 직접 입력</figcaption><ol class="legend"><li><b>1</b><span>키 없이 — 용도지역 직접 추가</span></li><li><b>2</b><span>조례 60 % · 250 %</span></li><li><b>3</b><span>최대 건축면적 · 연면적</span></li></ol></figure>
+<p>키가 없거나 조회가 안 될 때는 대장면적과 용도지역 · 면적을 직접 넣습니다. 예: 익산시 제2종일반주거지역 330 ㎡ → 조례 60 % · 250 % → 최대 건축면적 <b>198 ㎡</b> · 최대 연면적 <b>825 ㎡</b>.</p>
+<h3 id="s4-7">4-7. 건축물대장</h3>
+<figure class="shot" id="fig-s08_bld"><div class="frame"><img src="images/s08_bld.webp" width="550" height="325" loading="lazy" alt="건축물대장 — 표제부 · 층별개요"><span class="pin" style="left:6.04%;top:27.86%">1</span><span class="pin" style="left:27.22%;top:27.86%">2</span><span class="pin" style="left:6.04%;top:38.32%">3</span><span class="pin" style="left:6.04%;top:46.42%">4</span></div><figcaption><span class="fno">S08</span>건축물대장 — 표제부 · 층별개요</figcaption><ol class="legend"><li><b>1</b><span>표제부 불러오기</span></li><li><b>2</b><span>층별개요 포함</span></li><li><b>3</b><span>조회 결과</span></li><li><b>4</b><span>동별 주용도 · 구조 · 층 · 연면적 · 건폐율 · 용적률 · 사용승인</span></li></ol></figure>
+<p>「표제부 불러오기」로 동별 주용도 · 구조 · 층수 · 연면적 · 건폐율 · 용적률 · 사용승인일을, 「층별개요 포함」으로 층별 용도 · 면적을 가져옵니다(층별개요는 100건씩 최대 10쪽). 포털이 빈 응답을 주면 간격을 늘려 가며 몇 차례 자동으로 다시 묻고, 포털 오류는 「대장 없음」이 아니라 <b>「조회 실패」</b>로 표시합니다 — 「대장 없음」은 정상 응답에 건수가 0일 때만입니다.</p>
+<h3 id="s4-8">4-8. 건물개요·다른 도구</h3>
+<figure class="shot" id="fig-s09_project"><div class="frame"><img src="images/s09_project.webp" width="550" height="336" loading="lazy" alt="건물개요 — A4 표제 · 다른 도구용 저장 상태"><span class="pin" style="left:6.04%;top:32.31%">1</span><span class="pin" style="left:6.04%;top:51.33%">2</span><span class="pin" style="left:51.31%;top:51.33%">3</span><span class="pin" style="left:6.04%;top:70.35%">4</span><span class="pin" style="left:67.49%;top:70.95%">5</span><span class="pin" style="left:73.54%;top:12.54%">6</span></div><figcaption><span class="fno">S09</span>건물개요 — A4 표제 · 다른 도구용 저장 상태</figcaption><ol class="legend"><li><b>1</b><span>사업명</span></li><li><b>2</b><span>건축주</span></li><li><b>3</b><span>위치(검색하면 자동)</span></li><li><b>4</b><span>작성자</span></li><li><b>5</b><span>작성일</span></li><li><b>6</b><span>다른 도구용 저장 상태</span></li></ol></figure>
+<p>사업명 · 건축주 · 위치 · 작성자 · 작성일은 A4 대지분석서 머리에 들어갑니다. 계산이 끝나면 「✓ 다른 도구용 저장」 — 지번 · PNU · 지목 · 면적 · 용도지역 · 건폐율 · 용적률 · 시 · 군 · 조례 · 경계를 MANMIN_SITE_V1로 남깁니다(키는 넣지 않음). 산출 보류면 저장값을 지웁니다.</p>
+<h3 id="s4-9">4-9. 대지분석서·DXF·JSON</h3>
+<figure class="shot" id="fig-s13_a4"><div class="frame"><img src="images/s13_a4.webp" width="1440" height="900" loading="lazy" alt="대지분석서 미리보기 — 출력 단추"><span class="pin" style="left:17.85%;top:26.49%">1</span><span class="pin" style="left:27.30%;top:26.49%">2</span><span class="pin" style="left:34.65%;top:26.49%">3</span><span class="pin" style="left:44.12%;top:26.49%">4</span><span class="pin" style="left:22.83%;top:37.69%">5</span></div><figcaption><span class="fno">S13</span>대지분석서 미리보기 — 출력 단추</figcaption><ol class="legend"><li><b>1</b><span>인쇄 / PDF</span></li><li><b>2</b><span>JPG 저장</span></li><li><b>3</b><span>DXF 저장(캐드)</span></li><li><b>4</b><span>원자료 JSON</span></li><li><b>5</b><span>A4 대지분석서</span></li></ol></figure>
+<div class="pair"><div><figure class="shot" id="fig-s14_a4page"><div class="frame"><img src="images/s14_a4page.webp" width="818" height="2162" loading="lazy" alt="A4 대지분석서(예제)"><span class="pin" style="left:20.57%;top:9.82%">1</span><span class="pin" style="left:8.35%;top:29.69%">2</span><span class="pin" style="left:8.35%;top:51.30%">3</span><span class="pin" style="left:8.35%;top:59.68%">4</span><span class="pin" style="left:8.35%;top:64.59%">5</span><span class="pin" style="left:8.35%;top:72.55%">6</span><span class="pin" style="left:8.35%;top:86.48%">7</span></div><figcaption><span class="fno">S14</span>A4 대지분석서(예제)</figcaption><ol class="legend"><li><b>1</b><span>대지 위치 · 지번</span></li><li><b>2</b><span>연속지적 현황도</span></li><li><b>3</b><span>용도지역 · 지구</span></li><li><b>4</b><span>건폐율 · 용적률 산정</span></li><li><b>5</b><span>최대 건축면적 · 연면적</span></li><li><b>6</b><span>건축물대장</span></li><li><b>7</b><span>적용 법령 · 판정</span></li></ol></figure></div><div><div class="k1"><div class="tbl"><table><thead><tr><th class="">단추</th><th class="">내용</th></tr></thead><tbody><tr><td class="">인쇄 / PDF</td><td class="">A4 2쪽 안팎 — 표제 · 토지 개요 · 현황도 · 용도지역 · 규모 검토 · 건축물대장 · 유의사항 · 적용 법령</td></tr><tr><td class="">JPG 저장</td><td class="">같은 화면을 그림으로</td></tr><tr><td class="">DXF 저장</td><td class="">현황도를 캐드로 — 본건 · 주변 필지 · 건물 · 용도지역 · 지구 · 도로를 MANMIN 표준 레이어(AA-SITE · AA-SITE-PARC · -BLDG · -ZONE · -PLAN · -ROAD, 글자 · 기호는 AZ-*)로 나눔 — 참고 도형</td></tr><tr><td class="">원자료 JSON</td><td class="">조회 · 계산 원자료 기록 — 인증키 없음</td></tr></tbody></table></div></div></div></div>
+<h3 id="s4-10">4-10. 법적 근거 탭·이용안내</h3>
+<figure class="shot" id="fig-s15_reference"><div class="frame"><img src="images/s15_reference.webp" width="1092" height="1500" loading="lazy" alt="법적 근거 · 기준표 — 시행령 상한과 조례 51곳"><span class="pin" style="left:2.96%;top:26.74%">1</span><span class="pin" style="left:2.96%;top:70.12%">2</span></div><figcaption><span class="fno">S15</span>법적 근거 · 기준표 — 시행령 상한과 조례 51곳</figcaption><ol class="legend"><li><b>1</b><span>시행령 용도지역별 상한</span></li><li><b>2</b><span>내장 조례 51곳</span></li></ol></figure>
+<div class="pair"><div><figure class="shot" id="fig-s16_modal"><div class="frame"><img src="images/s16_modal.webp" width="844" height="651" loading="lazy" alt="이용안내 창"><span class="pin" style="left:4.19%;top:13.40%">1</span><span class="pin" style="left:15.09%;top:13.40%">2</span><span class="pin" style="left:24.06%;top:13.40%">3</span><span class="pin" style="left:38.35%;top:13.40%">4</span></div><figcaption><span class="fno">S16</span>이용안내 창</figcaption><ol class="legend"><li><b>1</b><span>이용방법</span></li><li><b>2</b><span>규모 산정</span></li><li><b>3</b><span>걸친 대지(제84조)</span></li><li><b>4</b><span>자료 · 키 · 주의</span></li></ol></figure></div><div><figure class="shot" id="fig-s17_modal_split"><div class="frame"><img src="images/s17_modal_split.webp" width="844" height="675" loading="lazy" alt="이용안내 — 걸친 대지(제84조)"></div><figcaption><span class="fno">S17</span>이용안내 — 걸친 대지(제84조)</figcaption></figure></div></div>
+<h3 id="s4-11">4-11. 휴대전화 화면</h3>
+<p>폭 390 px에서도 가로 넘침 없이 한 줄로 쌓입니다. 휴대전화에서는 머리 고정이 없습니다.</p>
+<div class="tri"><figure class="shot narrow" id="fig-s18_mobile_map"><div class="frame"><img src="images/s18_mobile_map.webp" width="390" height="844" loading="lazy" alt="지도"></div><figcaption><span class="fno">S18</span>지도</figcaption></figure><figure class="shot narrow" id="fig-s19_mobile_scale"><div class="frame"><img src="images/s19_mobile_scale.webp" width="390" height="844" loading="lazy" alt="규모 검토"></div><figcaption><span class="fno">S19</span>규모 검토</figcaption></figure><figure class="shot narrow" id="fig-s20_mobile_a4"><div class="frame"><img src="images/s20_mobile_a4.webp" width="390" height="844" loading="lazy" alt="A4 미리보기"></div><figcaption><span class="fno">S20</span>A4 미리보기</figcaption></figure></div>
+</section>
+<section class="ch" id="ch5"><h2><span class="n">05</span>기술기준 해설</h2>
+<h3 id="s5-1">5-1. 근거 체계</h3>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">근거</th><th class="">내용</th></tr></thead><tbody><tr><td class="">용도지역 상한</td><td class="">법 제77조 · 제78조 / 시행령 제84조제1항 · 제85조제1항</td><td class="">용도지역별 건폐율 · 용적률 상한 — 그 범위에서 조례로 정함</td></tr><tr><td class="">조례</td><td class="">51개 시 · 군 도시 · 군계획 조례</td><td class="">실제 적용값(MANMIN 조례 정본, 2026-11-29 lawmcp 대조)</td></tr><tr><td class="">걸친 대지</td><td class="">법 제84조 / 시행령 제94조</td><td class="">둘 이상 용도지역에 걸친 대지의 적용 방법(<a href="#s5-2">5-2</a>)</td></tr><tr><td class="">미지정 · 미세분</td><td class="">법 제79조 / 시행령 제86조</td><td class=""><a href="#s5-4">5-4</a></td></tr><tr><td class="">대지면적 · 연면적</td><td class="">「건축법 시행령」 제119조제1항제1호나목 · 제4호</td><td class="">도시 · 군계획시설 부분 제외 · 용적률 산정용 연면적</td></tr></tbody></table></div></div>
+<p class="small">법령판: 「국토의 계획 및 이용에 관한 법률」 MST 284013(2026-07-01 시행) · 같은 법 시행령 MST 288857(2026-09-18 시행) · 「건축법 시행령」 MST 291715(2026-11-12 시행) — 2026-11-30 lawmcp 재확인, 법 제84조는 2026-12-17 시행예정본과 문구 같음.</p>
+<h3 id="s5-2">5-2. 걸친 대지(제84조)</h3>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">조건</th><th class="">적용</th><th class="">비고</th></tr></thead><tbody><tr><td class="">가장 작은 부분 ≤ 330 ㎡</td><td class="">건폐율 · 용적률은 부분 면적 가중평균(분모 = 전체 대지면적), 그 밖의 건축 제한은 가장 넓은 부분의 용도지역</td><td class="">띠 모양 상업지역은 660 ㎡(시행령 제94조 단서)</td></tr><tr><td class="">가장 작은 부분 > 330 ㎡</td><td class="">부분마다 각 용도지역 기준 — 「각각」</td><td class="">도구는 부분별 한도를 따로 보여 줌</td></tr><tr><td class="">녹지지역이 걸침</td><td class="">각각 적용 — 가장 작은 부분이 녹지지역이고 330 ㎡ 이하면 가중평균</td><td class="">예제의 자연녹지 161.27 ㎡가 이 경우</td></tr><tr><td class="">고도지구 · 방화지구</td><td class="">별도 특례</td><td class="">경고로만 안내</td></tr></tbody></table></div></div>
+<h3 id="s5-3">5-3. 대장면적과 도형면적</h3>
+<p>연속지적도는 지적도를 이어 붙인 <b>참고 도형</b>이라 토지대장 면적과 다를 수 있습니다. 도구는 도형을 TM 좌표(EPSG:5186 등)로 바꿔 면적을 재고, 대장면적을 넣으면 <b>용도지역 부분 면적 × (대장면적 ÷ 도형면적)</b>으로 환산해 합계가 대장면적과 같게 맞춥니다. 확정 면적은 토지대장, 경계는 지적측량입니다.</p>
+<h3 id="s5-4">5-4. 미지정·미세분</h3>
+<p>용도지역이 지정되지 않은 곳은 자연환경보전지역, 도시지역 미세분은 보전녹지지역, 관리지역 미세분은 보전관리지역 규정을 적용합니다(법 제79조 · 시행령 제86조).</p>
+<h3 id="s5-5">5-5. 산정 범위·한계</h3>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">내용</th></tr></thead><tbody><tr><td class="">넣지 않는 것</td><td class="">조례 단서(산업단지 · 성장관리계획 · 주거복합 등), 지구단위계획 · 경관지구 등의 별도 기준, 시행령 제84조제4항~제9항 · 제85조제3항 · 제5항~제8항 · 제11항 특례(취락 · 개발진흥지구 · 공공임대 등)</td></tr><tr><td class="">겹침 면적</td><td class="">용도지역 도형끼리 겹치는 경우의 합집합 보정은 하지 않습니다 — 합계가 대지면적과 다르면 산출 보류</td></tr><tr><td class="">조례 범위</td><td class="">전북 14 · 전남 22 · 충남 15곳 — 그 밖 시 · 군은 시행령 상한만</td></tr><tr><td class="">자료 시점</td><td class="">브이월드 · 공공데이터포털이 주는 시점의 자료 — 최신 고시는 토지이음 · 관할 기관</td></tr></tbody></table></div></div>
+</section>
+<section class="ch" id="ch6"><h2><span class="n">06</span>실무 작업 방법</h2>
+<h3 id="s6-1">6-1. 단계별 절차</h3>
+<div class="svgbox"><svg viewBox="0 0 900 210" role="img" aria-label="대지분석 흐름: 지번을 검색하면 브이월드에서 필지와 용도지역을 읽고, 대장면적과 조례를 적용해 건폐율 용적률 한도를 구한 뒤 건축물대장과 함께 A4 대지분석서와 DXF로 남긴다">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#785a28"/></marker></defs>
+<style>.b{fill:#F6EFE2;stroke:#785a28;stroke-width:1.5}.o{fill:#FDF1E7;stroke:#C97A3A;stroke-width:1.5}.t{font:600 14px 'Noto Sans KR','Noto Sans KR Local',sans-serif;fill:#1A1A2E}.s{font:12px 'Noto Sans KR','Noto Sans KR Local',sans-serif;fill:#4A4F66}.l{stroke:#785a28;stroke-width:1.6;fill:none;marker-end:url(#ar)}</style>
+<rect class="b" x="10" y="20" width="200" height="72" rx="10"/><text class="t" x="22" y="48">① 지번 검색</text><text class="s" x="22" y="72">브이월드 키 · 후보 고르기</text>
+<rect class="b" x="240" y="20" width="200" height="72" rx="10"/><text class="t" x="252" y="48">② 필지 · 용도지역</text><text class="s" x="252" y="72">연속지적도 · 겹침 면적</text>
+<rect class="b" x="470" y="20" width="200" height="72" rx="10"/><text class="t" x="482" y="48">③ 규모 검토</text><text class="s" x="482" y="72">조례 51곳 · 제84조</text>
+<rect class="o" x="700" y="20" width="190" height="72" rx="10"/><text class="t" x="712" y="48">④ 대지분석서</text><text class="s" x="712" y="72">A4 · DXF · JSON</text>
+<path class="l" d="M210,56 L238,56"/><path class="l" d="M440,56 L468,56"/><path class="l" d="M670,56 L698,56"/>
+<rect class="b" x="240" y="122" width="430" height="66" rx="10"/><text class="t" x="252" y="148">대장면적(토지대장) · 건축물대장(공공데이터포털)</text><text class="s" x="252" y="171">대장면적을 넣으면 용도지역 부분 면적을 그 비율로 환산</text>
+<path class="l" d="M455,120 L455,96"/>
+</svg></div>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">단계</th><th class="">내용</th></tr></thead><tbody><tr><td class="">① 지번 조회</td><td class="">대지분석으로 경계 · 용도지역 · 걸친 지구를 빠르게 훑습니다</td></tr><tr><td class="">② 토지대장</td><td class="">대장면적을 넣어 계산 기준을 확정 면적으로</td></tr><tr><td class="">③ 토지이용계획</td><td class="">토지이음에서 용도지역 · 지구 · 구역 · 지구단위계획을 대조 — 경고가 뜬 항목은 반드시</td></tr><tr><td class="">④ 규모 검토</td><td class="">최대 건축면적 · 연면적을 배치 · 규모 검토의 상한으로</td></tr><tr><td class="">⑤ 기록</td><td class="">A4 대지분석서(PDF) · DXF 현황도를 설계 검토서에 첨부</td></tr></tbody></table></div></div>
+<h3 id="s6-2">6-2. 허가 전 확인</h3>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">확인</th></tr></thead><tbody><tr><td class="">조례 개정</td><td class="">내장 조례는 2026-11-29 기준 — 허가 전 자치법규정보시스템에서 현행 시행일 재확인</td></tr><tr><td class="">지구단위계획</td><td class="">결정도서의 건폐율 · 용적률이 조례보다 우선</td></tr><tr><td class="">도시 · 군계획시설</td><td class="">대지에 걸친 도로 등은 대지면적에서 빠질 수 있음 — 측량 · 관할 협의</td></tr><tr><td class="">건축물대장</td><td class="">위반건축물 표시 · 사용승인일 · 동별 용도는 대장 원본(세움터)으로 재확인</td></tr></tbody></table></div></div>
+</section>
+<section class="ch" id="ch7"><h2><span class="n">07</span>문제 해결·FAQ</h2>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">증상</th><th class="">해결</th></tr></thead><tbody><tr><td class="">지도가 안 나와요</td><td class="">「⚙ 키 설정」에 브이월드 키가 저장됐는지, 그 키의 서비스URL이 https://manminkim-eng.github.io 인지 확인합니다(<a href="#s2-3">2-3</a>)</td></tr><tr><td class="">키 발급 메뉴가 공지로 넘어가요</td><td class="">브이월드 점검 중입니다 — 공지사항에서 재개 안내 확인. 그동안은 직접 입력으로 검토(<a href="#s4-6">4-6</a>)</td></tr><tr><td class="">건축물대장이 「인증 오류」예요</td><td class="">활용신청이 「국토교통부_건축HUB_건축물대장정보 서비스」인지, 일반 인증키를 넣었는지 확인 — 승인 직후면 잠시 뒤 다시</td></tr><tr><td class="">「조회 실패」와 「대장 없음」은 달라요?</td><td class="">「조회 실패」는 포털 오류 · 빈 응답, 「대장 없음」은 정상 응답에 건수 0 — 실패면 잠시 뒤 다시 조회</td></tr><tr><td class="">「확인 필요 — 산출 보류」가 떠요</td><td class="">판독 못한 부분이 있거나 부분 면적 합계가 대지면적과 다릅니다(<a href="#s4-5">4-5</a>)</td></tr><tr><td class="">면적이 토지대장과 달라요</td><td class="">도형면적은 참고값입니다 — 대장면적 칸에 토지대장 값을 넣습니다(<a href="#s5-3">5-3</a>)</td></tr><tr><td class="">업데이트 뒤 키를 다시 넣어야 하나요</td><td class="">아니요. 판이 올라가도 이 기기에 저장한 키는 그대로 남습니다 — 다른 기기 · 브라우저, 사이트 데이터 삭제, 시크릿 창, 키 재발급 때만 다시 넣습니다(<a href="#s2-6">2-6</a>)</td></tr><tr><td class="">다른 PC에서 키가 없어요</td><td class="">키는 기기마다 저장됩니다 — 그 기기에서 다시 넣습니다</td></tr><tr><td class="">매뉴얼 단추가 안 열려요</td><td class="">인터넷 연결을 확인합니다 — 매뉴얼은 온라인 전용</td></tr><tr><td class="">화면이 예전 판이에요</td><td class="">새로 고침(Ctrl+F5) 또는 앱을 닫았다 다시 엽니다</td></tr></tbody></table></div></div>
+</section>
+<section class="ch" id="ch8"><h2><span class="n">부록</span></h2>
+<h3 id="a1">A1. 예제 입력·결과</h3>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">예제</th><th class="">대지</th><th class="">용도지역(㎡)</th><th class="">건폐율 / 용적률</th><th class="">최대 건축 / 연면적(㎡)</th></tr></thead><tbody><tr><td class="">예제(가중평균)</td><td class="">시험동 12-3 · 대장 605 ㎡</td><td class="">제2종일반주거 443.73 + 자연녹지 161.27</td><td class="">49.34 % / 210.02 %</td><td class="">298.49 / 1,270.60</td></tr><tr><td class="">보류 ①</td><td class="">같은 필지 · 판독 못한 부분</td><td class="">이름 없는 부분 159.99 ㎡</td><td class="">확인 필요</td><td class="">— / —</td></tr><tr><td class="">보류 ②</td><td class="">직접 입력 · 대지 1,000 ㎡</td><td class="">부분 500 + 400 = 900 ㎡</td><td class="">확인 필요</td><td class="">— / —</td></tr><tr><td class="">직접 입력</td><td class="">익산시 · 330 ㎡</td><td class="">제2종일반주거 330</td><td class="">60 % / 250 %</td><td class="">198.00 / 825.00</td></tr><tr><td class="">실제 조회</td><td class="">익산시 영등동 800</td><td class="">제2종일반주거(단일)</td><td class="">60 % / 250 %</td><td class="">화면 참조(<a href="#ch3">3장</a>)</td></tr></tbody></table></div></div></div>
+<h3 id="a2">A2. 버전 변경 내역</h3>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">버전</th><th class="">내용</th></tr></thead><tbody><tr><td class="">Ver-6.1 · v6.1.1 (2026-11-30)</td><td class="">탭 막대 「📘 매뉴얼」 단추(오프라인이면 안내) · 서비스워커 캐시 이름 올림 · 매뉴얼 요청은 캐시하지 않음 · 사용자 매뉴얼(이 문서) — 계산 · 인쇄 불변</td></tr><tr><td class="">Ver-6.1 · v6.1.0 (2026-11-29 ~ 11-30)</td><td class="">신규 — 지번 검색 · 연속지적 · 용도지역 겹침 면적 · 조례 51곳 · 제84조 판정 · 산출 보류 · 건축물대장(재시도 · 조회 실패 구분 · 층별 쪽 넘김) · A4 · DXF · JSON · 다른 도구용 저장. A-09 블라인드 교차검증 2회 반영</td></tr></tbody></table></div></div>
+<h3 id="a3">A3. 용어</h3>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">용어</th><th class="">뜻</th></tr></thead><tbody><tr><td class="">연속지적도</td><td class="">지적도를 이어 붙인 전국 필지 도형 — 참고용(확정 경계 아님)</td></tr><tr><td class="">PNU</td><td class="">필지 고유번호 19자리(법정동 10 + 산 구분 1 + 본번 4 + 부번 4)</td></tr><tr><td class="">대장면적</td><td class="">토지대장에 적힌 면적 — 계산의 확정 기준</td></tr><tr><td class="">도형면적</td><td class="">연속지적도 도형을 TM 좌표로 잰 면적 — 참고값</td></tr><tr><td class="">가중평균</td><td class="">부분 면적 × 각 기준의 합 ÷ 전체 대지면적(법 제84조제1항)</td></tr><tr><td class="">산출 보류</td><td class="">한도가 과대해질 위험이 있어 계산을 멈춘 상태 — 「확인 필요」</td></tr><tr><td class="">일반 인증키</td><td class="">공공데이터포털 오픈API 키 — Decoding · Encoding 두 표기</td></tr></tbody></table></div></div></div>
+</section></main></div>
+<footer class="foot">© 2026 김만민 건축사 · ㈜대성건축사사무소 · 대지분석 사용자 매뉴얼 Ver-6.1 · 국토계획법 제84조 · 시행령 제84조 · 제85조 · 제94조 · 전북 · 전남 · 충남 51개 시 · 군 도시 · 군계획 조례 <span class="rev">· 첫 판 2026-11-30</span></footer>
+<div class="pfoot"><span>대지분석 사용자 매뉴얼 Ver-6.1</span><span>2026-11-30</span></div>
+<div id="lb" role="dialog" aria-label="그림 확대"><img alt=""></div>
+<button class="totop" aria-label="맨 위로">↑</button>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),li=lb.querySelector('img');
+  document.querySelectorAll('figure.shot .frame').forEach(function(f){f.addEventListener('click',function(){li.src=f.querySelector('img').src;li.alt=f.querySelector('img').alt;lb.classList.add('open');});});
+  lb.addEventListener('click',function(){lb.classList.remove('open');li.removeAttribute('src');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});
+  document.querySelector('.totop').addEventListener('click',function(){window.scrollTo(0,0);});
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('section.ch,h3[id]').forEach(function(s){io.observe(s);});
+  }
+})();
+/* 좁은 화면 표 쌓기 준비: 숫자 칸이 없는 표에 stack 표시, 각 칸에 머리글(data-th) 복사 */
+(function(){document.querySelectorAll('.tbl').forEach(function(t){var tb=t.querySelector('table');if(!tb||!tb.tHead)return;
+ if(tb.querySelector('td.num,th.num'))return;var hs=[].map.call(tb.tHead.rows[0].cells,function(c){return c.textContent.trim()});
+ [].forEach.call(tb.tBodies[0].rows,function(r){[].forEach.call(r.cells,function(c,i){if(hs[i])c.setAttribute('data-th',hs[i])})});t.classList.add('stack');if(hs.length===2)t.classList.add('c2')})})();
+/* v-mh1 D3 읽기 진행 막대 · D4 좁은 화면 목차 접힘 */
+(function(){var b=document.querySelector('.mh-prog i');if(b){var f=function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?h.scrollTop/m*100:0)+'%';};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();}
+ var d=document.querySelector('nav.toc details'),mq=matchMedia('(max-width:1024px)');if(d){var s=function(){d.open=!mq.matches;};s();(mq.addEventListener?mq.addEventListener('change',s):mq.addListener(s));
+ d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(mq.matches)d.open=false;});});}})();
+</script>
+</body></html>
