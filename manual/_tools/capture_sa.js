@@ -42,7 +42,7 @@ const C=i=>'nth:#tab-input .card|'+i;
 const SHOTS=[
  {id:'s01_overview',pre:"__site(window.__FAKE)",wait:1200,clip:'viewport',m:[['.tab-bar-inner','작업 탭 · 📘 매뉴얼'],['.sum-bar','요약 띠 — 지번 · 대지 · 용도지역 · 건폐율 · 용적률'],['.law-strip','계획 단계 참고 자료 안내'],['.total-banner','대지 규모 검토 — 최대 연면적'],[C(0),'① 지번 검색 · 키 설정'],[C(1),'② 지도']]},
  {id:'s02_tabs',clip:'header.app-header',m:[['nth:.tab-bar-inner .tb|0','대지 조회 · 검토'],['nth:.tab-bar-inner .tb|1','대지분석서 미리보기(A4)'],['nth:.tab-bar-inner .tb|2','법적 근거 · 기준표'],['.tb-manual','📘 매뉴얼']]},
- {id:'s03_keys',pre:"document.getElementById('keyBox').open=true;__recent()",wait:500,clip:C(0),post:"document.getElementById('keyBox').open=false",m:[['#q','지번 입력 — 「시 · 군 + 동 · 리 + 번지」'],['button[onclick="doSearch()"]','검색'],['#keyBox summary','⚙ 키 설정 — 저장 상태'],['#kVw','브이월드 인증키(필수)'],['#kDg','공공데이터포털 키(선택)'],['#recent','최근 조회 지번(이 기기 10건)']]},
+ {id:'s03_keys',pre:"keyOpen();__recent();scrollTo(0,0)",wait:700,clip:C(0),post:"keyClose()",m:[['#q','지번 입력 — 「시 · 군 + 동 · 리 + 번지」'],['button[onclick="doSearch()"]','검색'],['#keyBox summary','⚙ 키 설정 — 저장 상태'],['#kVw','브이월드 인증키(필수)'],['#kDg','공공데이터포털 키(선택)'],['#keyBox .chk','🩺 키 점검 · 접기'],['#recent','최근 조회 지번(이 기기 10건)']]},
  {id:'s04_map_nokey',pre:"mapFitSite()",wait:900,clip:C(1),m:[['#mapOvl','키가 없을 때 안내 — 아래 표에 직접 입력 가능'],['.st-ctl','확대 · 축소 · 본건으로'],['.st-lays','배경지도 · 항공사진 · 레이어 켜고 끄기']]},
  {id:'s05_land',clip:C(2),m:[['#landKv','토지 개요 — 소재지 · PNU · 지목 · 도형면적 · 공시지가'],['#lk-price','공시가격 개략(참고)'],['#lk-touch','접도 길이(도형 판독)'],['#lk-char','토지특성(국가중점)'],['#lk-dim','대지 폭 · 깊이 · 북쪽 경계'],['#lk-eum','토지이음 바로가기'],['#ledgerArea','대장면적 — 토지특성에서 자동(고칠 수 있음)'],['#landMsg','국가중점 조회 결과'],['#roadW','접한 도로 너비(선택)']]},
  {id:'s06_zone',clip:C(3),m:[['#partTbl','용도지역별 면적 — 출처 「도형」 · 「직접」'],['button[onclick="addPart()"]','용도지역 직접 추가'],['#distBox','걸친 지구 · 계획 경고 · 공식 토지이용계획 대조']]},
@@ -61,6 +61,9 @@ const SHOTS=[
  {id:'s22_pop',pre:"(()=>{document.getElementById('mapOvl').hidden=true;mapFitSite();const f=S.around.parc[2],r=mapEl().getBoundingClientRect();parcClick(f,{clientX:r.left+r.width*0.60,clientY:r.top+r.height*0.40});})()",wait:900,clip:C(1),m:[['#mapPop','필지 작은 창 — 본건으로 · 한 대지로 추가 · 대장 보기']]},
  {id:'s23_multi_map',pre:"(async()=>{popClose();await toggleParcel(S.around.parc[2]);landApply();mapFitSite();})()",wait:1500,clip:C(1),union:C(0),crop:1500,m:[['#qMsg','추가 안내 — 한 대지 필지 수']]},
  {id:'s24_multi_land',clip:C(2),m:[['#lk-parc','필지 구성 — 한 대지 2필지'],['#ledgerArea','대장면적 = 두 필지 토지대장 면적 합'],['#lk-dim','합친 대지 폭 · 깊이 · 북쪽 경계']]},
+ /* v6.1.3 키 칩 · 키 점검 창 — 키 함수만 바꿔 「저장된 것처럼」 보이게 한다(실제 키 값 없음, 결과는 예시) */
+ {id:'s26_keychip',pre:"(()=>{window.__kv=vwKey;window.__kd=dgKey;vwKey=()=>'EXAMPLE';dgKey=()=>'EXAMPLE';S.keyShow=false;localStorage.removeItem(KEY_CHK);keyStat();switchTab('input');scrollTo(0,0);})()",wait:700,clip:C(0),m:[['#keyChip','🔐 키 ✓ — 두 키 저장 · 점검 통과(누르면 키 설정 다시 열기)']]},
+ {id:'s27_keydlg',pre:"keyDiag([{svc:'vws',st:'ok',code:''},{svc:'ned',st:'ok',code:''},{svc:'bld',st:'ok',code:''},{svc:'lu',st:'fail',code:'30',why:'SERVICE_KEY_IS_NOT_REGISTERED_ERROR'},{svc:'law',st:'warn',code:'22',why:'LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR — '+keyHint('22','law').t}])",wait:700,fixed:true,clip:'#keyDlg',post:"(()=>{keyDlgClose(false);vwKey=window.__kv;dgKey=window.__kd;keyStat();})()",m:[['nth:#keyDlg .row|0','✔ 통과'],['nth:#keyDlg .row|3','✖ 문제 — 코드 30 · 활용신청 안내 · 신청 페이지 링크'],['nth:#keyDlg .row|4','△ 확인 필요 — 코드 22 사용량 초과'],['#keyDlg .ft','다시 점검 · 오늘 다시 보지 않기 · 키 설정 열기']]},
  {id:'s25_lu',pre:"(async()=>{await toggleParcel(S.around.parc[2]);__site(window.__FAKE);})()",wait:1300,clip:C(4),m:[['#luUses','용도 고르기'],['button[onclick=\"luLoad()\"]','행위제한 조회']]},
 ];
 (async()=>{
