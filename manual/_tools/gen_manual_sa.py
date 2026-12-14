@@ -21,6 +21,7 @@ A, U, H, D = EX['A'], EX['U'], EX['H'], EX['D']
 
 VER = 'Ver-6.1'
 REL = 'v6.1.4'
+TOOL = 'v6.1.9'   # 대상 프로그램 판(2026-12-14) — 위 값은 본문 · 변경 내역의 화면 대응 판
 DATE = '2026-12-06'
 DATE0 = '2026-11-30'   # 첫 판 · v6.1.2 판 기록 날짜
 PDF = '대지분석_사용자매뉴얼_Ver-6.1.pdf'
@@ -122,7 +123,7 @@ S = []
 S.append(f"""{EXTRA_CSS}<section class="ch" id="ch0"><h2><span class="n">00</span>이 매뉴얼에 대하여</h2>
 <p class="lead">{APP}은 <b>지번 하나</b>로 필지 경계 · 지목 · 용도지역 · 걸친 지구를 브이월드에서 읽고, 시 · 군 <b>조례 건폐율 · 용적률</b>과 국토계획법 <b>제84조(둘 이상 용도지역에 걸친 대지)</b>를 적용해 최대 건축면적 · 연면적을 계산한 뒤, 건축물대장과 함께 <b>A4 대지분석서 · DXF(캐드) · JSON</b>으로 정리하는 도구입니다. 근거는 {LAW}입니다.</p>
 {K(T([
- ['대상 프로그램', f'{APP} <b>MANMIN {VER}</b>({REL}) — 탭 막대 「📘 매뉴얼」 단추로 이 문서가 열립니다'],
+ ['대상 프로그램', f'{APP} <b>MANMIN {VER}</b>({TOOL}) — 탭 막대 「📘 매뉴얼」 단추로 이 문서가 열립니다'],
  ['접속 주소', f'<a href="{APP_URL}" target="_blank" rel="noopener">manminkim-eng.github.io/Site-Analysis</a>'],
  ['매뉴얼 판', f'<b>{VER}</b> · {DATE} · 계산서(A4) · 화면 그림 2026-12-14 갱신(v6.1.8) · 작성 김만민 건축사(㈜대성건축사사무소)'],
  ['내려받기', f'<a href="{PDF}" download>PDF(A4)</a> · <a href="../index.html">{APP} 열기</a>'],
