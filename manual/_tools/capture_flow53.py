@@ -36,7 +36,7 @@ with sync_playwright() as p:
     a = g.locator('.st-lk35:has(b)').bounding_box(); r = bar.bounding_box()
     c = {k: round(v) for k, v in dict(x=r['x'] - 12, y=a['y'] - 12, width=r['width'] + 24, height=r['y'] + r['height'] - a['y'] + 24).items()}
     g.screenshot(path=os.path.join(OUT, 's28_flow_bar.png'), clip=c)
-    META['s28_flow_bar'] = dict(w=c['width'], h=c['height'], marks=marks(g, c, [('.st-lk35:has(b) b', '「이 대지로 이어서 하기」 — 36 · 44 · 49 바로가기', None), ('.mm-flow-bar .mm-flow-file', '「🗂 현장 파일」', None), ('.mm-flow-bar .mm-flow-info', '이 브라우저 대지 값 — 주소 · 저장 시각', -16)]))
+    META['s28_flow_bar'] = dict(w=c['width'], h=c['height'], marks=marks(g, c, [('.st-lk35:has(b) b', '「이 대지로 이어서 하기」 — 36 · 44 · 49 · 88 바로가기', None), ('.mm-flow-bar .mm-flow-file', '「🗂 현장 파일」', None), ('.mm-flow-bar .mm-flow-info', '이 브라우저 대지 값 — 주소 · 저장 시각', -16)]))
     g.click('.mm-flow-file'); g.wait_for_timeout(200)
     dshot(g, 's29_flow_file', [('.mm-flow-dlg .mm-flow-note', '이 기기 · 이 브라우저 · 이 프로필에만 있는 값', -16), ('.mm-flow-dlg table tr:nth-child(2) td', '53이 저장한 대지 값', -16),
                                ('.mm-flow-clear', '이 브라우저 저장값 지우기(키는 남김)', None), ('.mm-flow-load', '「📂 불러오기」', None), ('.mm-flow-dlg .mm-flow-ok', '「💾 파일로 저장」 — .json 내려받기(키 없음)', None)])
