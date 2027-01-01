@@ -4,12 +4,13 @@
 // 실제 지도 화면(배경지도 · 항공사진)은 이 스크립트가 아니라 라이브 페이지에서 따로 찍는다(키 값 비노출).
 // 예제 값은 손으로 옮기지 않는다 — 계산 뒤 compute() 결과와 화면 표시값을 읽어 _example.json 에 기록한다.
 const {chromium}=require(process.env.MM_PW||'playwright');const fs=require('fs');const path=require('path');const {setup,server}=require('./serve');
+const MMC=require('./mm_cover_hide.js');   // MM-MANUAL v1.5(72 원본) — 갑지는 기본 보임, A4 한 장 통째 그림만 cover:false 로 숨김
 const repo=path.resolve(process.argv[2]),out=path.resolve(process.argv[3]);fs.mkdirSync(out,{recursive:true});
 const VW=+(process.env.MM_VW||1440),VH=+(process.env.MM_VH||900),DSF=+(process.env.MM_DSF||1.25),PORT=+(process.env.MM_PORT||8902);
 const FAKE=fs.readFileSync(path.join(__dirname,'fake_site.js'),'utf8');
 const FAKE_UNREAD=FAKE.replace("{uname:'자연녹지지역'}","{uname:''}");   // 오른쪽 8 m 띠의 용도지역 이름이 비어 온 경우(판독 못한 부분 → 산출 보류)
 if(FAKE_UNREAD===FAKE) throw new Error('fake_site.js 자연녹지 문구를 찾지 못함');
-const FREEZE=`(()=>{const T=new Date(2026,10,30,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear();localStorage.setItem('pwa-dismissed','1');}catch(e){}})()`;
+const FREEZE=`(()=>{const T=new Date(2027,0,1,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear();localStorage.setItem('pwa-dismissed','1');}catch(e){}})()`;
 const HIDE='#mm-toast,.toast,#pwa-banner,#ios-guide-modal,#pwa-install-bar,.pwa-install-banner{display:none!important}header.app-header.mm-hdr,.mm-hdr{position:static!important}';
 const BLD={T:[{mgmBldrgstPk:'4514010100-1-0001',dongNm:'주동',mainAtchGbCdNm:'주건축물',mainPurpsCdNm:'제2종근린생활시설',strctCdNm:'철근콘크리트구조',grndFlrCnt:'2',ugrndFlrCnt:'0',totArea:'280.00',bcRat:'23.14',vlRat:'46.28',useAprDay:'20150612',platArea:'605.0',bylotCnt:'1'},
   {mgmBldrgstPk:'4514010100-1-0002',dongNm:'',bldNm:'창고',mainAtchGbCdNm:'부속건축물',mainPurpsCdNm:'창고시설',strctCdNm:'일반철골구조',grndFlrCnt:'1',ugrndFlrCnt:'0',totArea:'40.00',bcRat:'',vlRat:'',useAprDay:'20180320',platArea:'605.0',bylotCnt:'0'}],
@@ -53,7 +54,7 @@ const SHOTS=[
  {id:'s11_hold_sum',pre:"(()=>{S.site=null;S.around=null;S.unknownZones=[];S.dists=[];S.bld=null;renderBld();const g=id=>document.getElementById(id);g('ledgerArea').value='1000';g('ledgerArea').dataset.auto='';S.parts=[{key:'일반주거2',geom:null,area:500,src:'직접',note:''},{key:'자연녹지',geom:null,area:400,src:'직접',note:''}];renderParts();recalc();})()",wait:900,clip:C(5),union:C(3),crop:1400,m:[['#partTbl','직접 넣은 부분 면적 500 + 400 = 900 ㎡'],['#modeBox','대지면적 1,000 ㎡와 다름 → 산출 보류']]},
  {id:'s12_direct',pre:"(()=>{const g=id=>document.getElementById(id);g('ledgerArea').value='330';g('ledgerArea').dataset.auto='';S.parts=[{key:'일반주거2',geom:null,area:null,src:'직접',note:''}];renderParts();recalc();window.scrollTo(0,0);})()",wait:900,clip:C(5),union:C(3),crop:1400,m:[['#partTbl','키 없이 — 용도지역 직접 추가'],['#rateBody','조례 60 % · 250 %'],['.st-big','최대 건축면적 · 연면적']]},
  {id:'s13_a4',pre:"__site(window.__FAKE);__bld();switchTab('result');renderResult();scrollTo(0,0)",wait:1600,clip:'viewport',m:[['.mm-btn-print','인쇄 / PDF'],['.mm-btn-jpg','JPG 저장'],['button[onclick="downloadDXF()"]','DXF 저장(캐드)'],['button[onclick="downloadJSON()"]','원자료 JSON'],['#a4Page','A4 대지분석서']]},
- {id:'s14_a4page',clip:'#a4Page',crop:3000,m:[['nth:#a4Page .mm-ov|0','건축주 · 소재지 · 대지면적 · 지목'],['#r-map','연속지적 현황도'],['#r-zone','용도지역 · 지구'],['#r-rate','건폐율 · 용적률 산정'],['#r-res','최대 건축면적 · 연면적'],['#r-bldWrap','건축물대장'],['#r-law','적용 법령 · 판정']]},
+ {id:'s14_a4page',cover:false,clip:'#a4Page',crop:3000,m:[['nth:#a4Page .mm-ov|0','건축주 · 소재지 · 대지면적 · 지목'],['#r-map','연속지적 현황도'],['#r-zone','용도지역 · 지구'],['#r-rate','건폐율 · 용적률 산정'],['#r-res','최대 건축면적 · 연면적'],['#r-bldWrap','건축물대장'],['#r-law','적용 법령 · 판정']]},
  {id:'s15_reference',pre:"switchTab('reference');scrollTo(0,0)",wait:900,clip:'#tab-reference',crop:1500,m:[['#refLaw','시행령 용도지역별 상한'],['#refOrd','내장 조례 51곳']]},
  {id:'s16_modal',pre:"switchTab('input');openModal()",wait:700,fixed:true,clip:'#fmlBox',m:[['nth:.fml-itab|0','이용방법'],['nth:.fml-itab|1','규모 산정'],['nth:.fml-itab|2','걸친 대지(제84조)'],['nth:.fml-itab|3','자료 · 키 · 주의']]},
  {id:'s17_modal_split',pre:"switchSec(document.querySelectorAll('.fml-itab')[2])",wait:600,fixed:true,clip:'#fmlBox',post:"closeModal()",m:[]},
@@ -69,12 +70,12 @@ const SHOTS=[
 (async()=>{
  const s=await server(repo,PORT);const b=await chromium.launch({args:['--lang=ko-KR']});
  const ctx=await b.newContext({viewport:{width:VW,height:VH},deviceScaleFactor:DSF,serviceWorkers:'block',locale:'ko-KR'});await setup(ctx);
- const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+ const pg=await ctx.newPage();await MMC.init(pg);const errs=[];pg.on('pageerror',e=>errs.push(e.message));
  await pg.addInitScript(FREEZE);
  await pg.goto(`http://127.0.0.1:${PORT}/index.html`);await pg.evaluate(()=>document.fonts.ready);await pg.waitForTimeout(2500);
  await pg.addStyleTag({content:HIDE});await pg.evaluate(HELP);await pg.evaluate(([a,b])=>{window.__FAKE=a;window.__FAKE_UNREAD=b;},[FAKE,FAKE_UNREAD]);
  const ex={};const meta={};
- for(const S of SHOTS){
+ for(const S of SHOTS){await MMC.set(pg,S.cover!==false);
   if(S.pre){try{await pg.evaluate(S.pre);}catch(e){errs.push(S.id+' pre '+e.message);}}
   await pg.waitForTimeout(S.wait||700);
   if(S.clip!=='viewport'&&!S.fixed){await pg.evaluate(([c,u])=>{const e=__find(c),e2=u&&__find(u);const t=Math.min(e?e.getBoundingClientRect().top:1e9,e2?e2.getBoundingClientRect().top:1e9);if(t<1e9)window.scrollTo(0,t+scrollY-40);},[S.clip,S.union||null]);await pg.waitForTimeout(500);}
@@ -111,7 +112,7 @@ const SHOTS=[
  // 키 값이 화면 어디에도 없는지(캡처는 키 없이 — 저장소 값 비어 있어야 함)
  ex.keys=await pg.evaluate(()=>({vw:(localStorage.getItem('MANMIN_KEY_VWORLD')||'').length,dg:(localStorage.getItem('MANMIN_KEY_DATAGO')||'').length}));
  const mctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,serviceWorkers:'block',isMobile:true,hasTouch:true,locale:'ko-KR'});await setup(mctx);
- const mp=await mctx.newPage();await mp.addInitScript(FREEZE);mp.on('pageerror',e=>errs.push('mobile '+e.message));
+ const mp=await mctx.newPage();await MMC.init(mp);await mp.addInitScript(FREEZE);mp.on('pageerror',e=>errs.push('mobile '+e.message));
  await mp.goto(`http://127.0.0.1:${PORT}/index.html`);await mp.waitForTimeout(2500);
  await mp.addStyleTag({content:HIDE});await mp.evaluate(HELP);await mp.evaluate(a=>{window.__FAKE=a;},FAKE);await mp.evaluate("__site(window.__FAKE)");await mp.waitForTimeout(1000);
  await mp.evaluate(()=>{const e=document.querySelectorAll('#tab-input .card')[1];window.scrollTo(0,e.getBoundingClientRect().top+scrollY-12);});await mp.waitForTimeout(600);
